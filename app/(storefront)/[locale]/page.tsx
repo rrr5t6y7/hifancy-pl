@@ -41,10 +41,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const products = getProducts();
   const bySlug = Object.fromEntries(products.map((product) => [product.slug, product]));
   const heroProducts = [
-    bySlug["hifancy-space-50000"],
+    bySlug["merry-mi-blade-30000"],
     bySlug["hifancy-super-70000"],
     bySlug["hifancy-dream-45000"],
-    bySlug["merry-mi-blade-30000"],
+    bySlug["hifancy-space-50000"],
   ].filter(Boolean);
 
   const organizationJsonLd = {
