@@ -97,7 +97,7 @@ and `/en/products/<slug>` for other locales.
 
 - Resend account (GitHub login), domain `24vapeonline.com` verified via Cloudflare DNS
   (DKIM TXT `resend._domainkey`, SPF CNAME `rsend` / `send`, DMARC TXT `_dmarc`).
-- Worker secrets: `RESEND_API_KEY`; variable `EMAIL_FROM=24vape <support@24vapeonline.com>`.
+- Worker secrets: `RESEND_API_KEY`; variable `EMAIL_FROM=vapeonline <support@24vapeonline.com>` (display name starts with a letter so Gmail shows a "V" letter avatar).
 - Every successful order POST sends a Polish/English order confirmation email to the
   customer's email address, with a BCC copy to `altashades@gmail.com`
   (Reply-To: vapesooo.partner@gmail.com). Email failures are logged and never block

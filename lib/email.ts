@@ -188,7 +188,7 @@ export async function sendOrderConfirmationEmail(order: OrderRecord, items: Orde
   const apiKey = getEnv("RESEND_API_KEY")?.trim();
   if (!to || !apiKey) return false;
 
-  const from = getEnv("EMAIL_FROM")?.trim() || "24vape <support@24vapeonline.com>";
+  const from = getEnv("EMAIL_FROM")?.trim() || "vapeonline <support@24vapeonline.com>";
   const locale = order.locale === "en" ? "en" : "pl";
   const content = buildOrderEmail(order, items, locale);
 
