@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Download, ExternalLink, LogOut, RefreshCw, Search } from "lucide-react";
+import { ChevronDown, Download, ExternalLink, LogOut, RefreshCw, Search } from "lucide-react";
 import { ORDER_STATUSES, ORDER_STATUS_LABELS, parseOrderItems, type OrderRecord, type OrderStatus } from "@/lib/orders";
 import { formatPln } from "@/lib/site";
 
@@ -235,18 +235,25 @@ export function AdminDashboard({
                         {formatPln(order.total_minor)}
                       </td>
                       <td className="px-4 py-3">
-                        <select
-                          value={order.status}
-                          disabled={savingId === order.id}
-                          onChange={(event) => changeStatus(order.id, event.target.value as OrderStatus)}
-                          className={`h-8 rounded-full border px-2.5 text-[11px] font-medium outline-none ${statusStyles[order.status]}`}
-                        >
-                          {ORDER_STATUSES.map((status) => (
-                            <option key={status} value={status}>
-                              {ORDER_STATUS_LABELS[status]}
-                            </option>
-                          ))}
-                        </select>
+                        <div className={`relative inline-flex items-center rounded-full border ${statusStyles[order.status]}`}>
+                          <select
+                            value={order.status}
+                            disabled={savingId === order.id}
+                            onChange={(event) => changeStatus(order.id, event.target.value as OrderStatus)}
+                            className="h-8 min-w-[96px] appearance-none rounded-full border-0 bg-transparent px-7 text-center text-[11px] font-medium outline-none"
+                          >
+                            {ORDER_STATUSES.map((status) => (
+                              <option key={status} value={status}>
+                                {ORDER_STATUS_LABELS[status]}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown
+                            size={12}
+                            strokeWidth={2.2}
+                            className="pointer-events-none absolute right-2.5 opacity-80"
+                          />
+                        </div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
                         <Link
