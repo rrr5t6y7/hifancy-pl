@@ -690,6 +690,19 @@ textarea.field {
   object-fit: cover;
 }
 
+.flavor-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 1;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.flavor-thumb img {
+  object-fit: contain;
+  padding: 4px;
+}
+
 .flavor-chip {
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 999px;

@@ -31,6 +31,9 @@ export function ProductDetail({
   const flavorImage = flavor ? product.flavorImages?.[flavor] : undefined;
   const displayedImage = imageIndex !== null ? product.images[imageIndex] ?? product.images[0] : flavorImage ?? product.images[0];
   const showingFlavorImage = imageIndex === null && Boolean(flavorImage);
+  const flavorThumbs = product.flavors
+    .map((item) => ({ name: item, src: product.flavorImages?.[item] }))
+    .filter((item): item is { name: string; src: string } => Boolean(item.src));
   const canBuy = Boolean(flavor);
   const waMessage = flavor
     ? `Hello, I would like to ask about ${product.name} (${flavor}) in the 24vape store.`
@@ -78,13 +81,37 @@ export function ProductDetail({
                 key={src}
                 type="button"
                 onClick={() => setImageIndex(index)}
-                className={`thumb-btn ${index === imageIndex ? "active" : ""}`}
+                className={`thumb-btn ${!showingFlavorImage && (imageIndex ?? 0) === index ? "active" : ""}`}
                 aria-label={`${product.name} ${index + 1}`}
               >
                 <Image src={src} alt="" fill sizes="68px" className="object-cover" />
               </button>
             ))}
           </div>
+          {flavorThumbs.length > 0 ? (
+            <div className="mt-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">{t.flavorsLabel}</p>
+              <div className="mt-2 grid grid-cols-5 gap-2 min-[480px]:grid-cols-6 sm:grid-cols-8">
+                {flavorThumbs.map((item) => (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => {
+                      setFlavor(item.name);
+                      setImageIndex(null);
+                      setAdded(false);
+                    }}
+                    className={`thumb-btn flavor-thumb ${imageIndex === null && flavor === item.name ? "active" : ""}`}
+                    title={item.name}
+                    aria-label={item.name}
+                    aria-pressed={imageIndex === null && flavor === item.name}
+                  >
+                    <Image src={item.src} alt={item.name} fill sizes="80px" className="object-contain" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div>
