@@ -1,5 +1,7 @@
 # HIFANCY Polska (hifancy-pl)
 
+Live (Cloudflare Workers, account `altashades@gmail.com`): **https://hifancy-pl.stagbar-staging.workers.dev**
+
 Retail store for the Polish market selling 4 products with **cash on delivery (COD)**:
 
 | Product | Price |
@@ -36,7 +38,13 @@ Admin: http://localhost:3000/admin
 
 ## Cloudflare deployment
 
-1. Create D1 database (once) and replace `database_id` in `wrangler.jsonc`:
+Current production resources (already created):
+
+- Worker: `hifancy-pl` (account `altashades@gmail.com`, `account_id` in `wrangler.jsonc`)
+- D1: `hifancy-pl-db` (`e041d6a6-d8a8-4753-90b1-5a68d553801b`, region EEUR), schema already applied
+- Secrets: `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` are set on the Worker
+
+1. (Only if recreating) Create D1 database and replace `database_id` in `wrangler.jsonc`:
 
 ```bash
 npx wrangler d1 create hifancy-pl-db
@@ -57,8 +65,8 @@ npm run cf:build
 npx wrangler deploy
 ```
 
-4. After the first deploy, put the real URL into `vars.SITE_URL` in `wrangler.jsonc`
-   (or bind a custom domain in `routes`) and redeploy.
+4. If you bind a custom domain later, update `vars.SITE_URL` in `wrangler.jsonc`
+   (and the fallback in `lib/site.ts`) and rebuild + redeploy.
 
 ## Enabling the "Buy Now" button on vapesooo
 

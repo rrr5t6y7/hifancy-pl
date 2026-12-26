@@ -31,7 +31,10 @@ export function switchLocalePath(pathname: string, target: Locale): string {
 }
 
 export function siteOrigin(): string {
-  const raw = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://hifancy-pl.workers.dev";
+  const raw =
+    process.env.SITE_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://hifancy-pl.stagbar-staging.workers.dev";
   return raw.replace(/\/+$/, "");
 }
 

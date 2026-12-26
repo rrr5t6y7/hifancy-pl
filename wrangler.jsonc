@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hifancy-pl",
+  "account_id": "e89742b67aa375927cecc1ac40529a3b",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-07-30",
   "compatibility_flags": ["nodejs_compat"],
@@ -15,11 +16,11 @@
     {
       "binding": "DB",
       "database_name": "hifancy-pl-db",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "e041d6a6-d8a8-4753-90b1-5a68d553801b"
     }
   ],
   "vars": {
-    "SITE_URL": "https://hifancy-pl.workers.dev",
+    "SITE_URL": "https://hifancy-pl.stagbar-staging.workers.dev",
     "DEFAULT_LOCALE": "pl"
   },
   "observability": {
