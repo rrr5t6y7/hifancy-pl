@@ -43,6 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const heroProducts = [
     bySlug["hifancy-space-50000"],
     bySlug["hifancy-super-70000"],
+    bySlug["hifancy-dream-45000"],
     bySlug["merry-mi-blade-30000"],
   ].filter(Boolean);
 

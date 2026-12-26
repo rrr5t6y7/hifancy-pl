@@ -20,6 +20,7 @@ const pl = {
     how: "Jak zamawiać",
     faq: "FAQ",
     contact: "Kontakt",
+    wholesale: "Hurt (B2B)",
     cart: "Koszyk",
     menu: "Menu",
     language: "Język",
@@ -67,6 +68,10 @@ const pl = {
       { q: "Ile trwa dostawa?", a: "Zamówienia wysyłamy w ciągu 24–48 godzin roboczych. Dostawa na terenie Polski zajmuje zwykle 1–3 dni robocze." },
       { q: "Czy produkty są oryginalne?", a: "Tak. Wszystkie produkty pochodzą od oficjalnych dystrybutorów marek HIFANCY i Merry Mi." },
       { q: "Czy mogę zamówić przez WhatsApp?", a: "Tak. Kliknij przycisk WhatsApp i napisz, który model oraz smak Cię interesuje." },
+      {
+        q: "Czy oferujecie sprzedaż hurtową (B2B)?",
+        a: "Tak. W sprawie zamówień hurtowych, współpracy B2B lub private label napisz na WhatsApp +86 137 2871 6463 lub e-mailem na vapesooo.partner@gmail.com.",
+      },
     ],
     ctaTitle: "Nie wiesz, który model wybrać?",
     ctaBody: "Napisz do nas na WhatsApp — pomożemy dobrać urządzenie i smak.",
@@ -177,6 +182,7 @@ const pl = {
     contact: "Kontakt",
     terms: "Regulamin",
     privacy: "Polityka prywatności",
+    wholesale: "Hurt (B2B)",
     contactTitle: "Kontakt",
     whatsappLabel: "WhatsApp",
     contactNote: "Obsługa zamówień przez WhatsApp.",
@@ -197,6 +203,7 @@ const pl = {
   whatsapp: {
     label: "Napisz na WhatsApp",
     defaultMessage: "Dzień dobry, chcę zapytać o produkty w sklepie 24vape.",
+    wholesaleMessage: "Dzień dobry, jestem zainteresowany współpracą hurtową (B2B) w 24vape.",
   },
   contact: {
     title: "Kontakt",
@@ -250,6 +257,7 @@ const en: Copy = {
     how: "How to order",
     faq: "FAQ",
     contact: "Contact",
+    wholesale: "Wholesale",
     cart: "Cart",
     menu: "Menu",
     language: "Language",
@@ -297,6 +305,10 @@ const en: Copy = {
       { q: "How long does delivery take?", a: "Orders are dispatched within 24–48 working hours. Delivery across Poland usually takes 1–3 working days." },
       { q: "Are the products genuine?", a: "Yes. All products come from official HIFANCY and Merry Mi distributors." },
       { q: "Can I order via WhatsApp?", a: "Yes. Click the WhatsApp button and tell us which model and flavour you want." },
+      {
+        q: "Do you offer wholesale (B2B)?",
+        a: "Yes. For wholesale orders, B2B cooperation or private label, message us on WhatsApp at +86 137 2871 6463 or email vapesooo.partner@gmail.com.",
+      },
     ],
     ctaTitle: "Not sure which model to choose?",
     ctaBody: "Message us on WhatsApp — we will help you pick the device and flavour.",
@@ -407,6 +419,7 @@ const en: Copy = {
     contact: "Contact",
     terms: "Terms of Service",
     privacy: "Privacy Policy",
+    wholesale: "Wholesale",
     contactTitle: "Contact",
     whatsappLabel: "WhatsApp",
     contactNote: "Order support via WhatsApp.",
@@ -427,6 +440,7 @@ const en: Copy = {
   whatsapp: {
     label: "Message us on WhatsApp",
     defaultMessage: "Hello, I have a question about products in the 24vape store.",
+    wholesaleMessage: "Hello, I'm interested in wholesale (B2B) cooperation with 24vape.",
   },
   contact: {
     title: "Contact",

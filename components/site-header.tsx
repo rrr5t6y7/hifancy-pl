@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Globe2, Menu, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/components/cart-provider";
 import { getCopy } from "@/lib/i18n";
-import { localePath, switchLocalePath, type Locale } from "@/lib/site";
+import { localePath, switchLocalePath, whatsappHref, type Locale } from "@/lib/site";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname() || localePath(locale, "/");
@@ -23,11 +23,17 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   const onProducts = pathname === localePath(locale, "/products") || pathname.startsWith(localePath(locale, "/products/"));
   const homePrefix = localePath(locale, "/");
-  const nav = [
+  const nav: { href: string; label: string; active: boolean; external?: boolean }[] = [
     { href: localePath(locale, "/products"), label: t.nav.products, active: onProducts },
     { href: `${homePrefix === "/" ? "" : homePrefix}#why`, label: t.nav.why, active: false },
     { href: `${homePrefix === "/" ? "" : homePrefix}#how`, label: t.nav.how, active: false },
     { href: `${homePrefix === "/" ? "" : homePrefix}#faq`, label: t.nav.faq, active: false },
+    {
+      href: whatsappHref(t.whatsapp.wholesaleMessage),
+      label: t.nav.wholesale,
+      active: false,
+      external: true,
+    },
     { href: localePath(locale, "/contact"), label: t.nav.contact, active: pathname.startsWith(localePath(locale, "/contact")) },
   ];
 
@@ -46,12 +52,25 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <span className="mt-1 block text-center text-[9px] tracking-[0.34em] text-zinc-400">{t.brand.sub}</span>
           </Link>
 
-          <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
-            {nav.map((item) => (
-              <Link key={item.href} href={item.href} className={`nav-link ${item.active ? "active" : ""}`} onClick={closeMenus}>
-                {item.label}
-              </Link>
-            ))}
+          <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
+            {nav.map((item) =>
+              item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-link nav-wholesale"
+                  onClick={closeMenus}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link key={item.href} href={item.href} className={`nav-link ${item.active ? "active" : ""}`} onClick={closeMenus}>
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="flex items-center gap-1.5">
@@ -111,16 +130,29 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         {menuOpen ? (
           <div className="border-t border-white/8 bg-[#05060a] lg:hidden">
             <nav className="content-wrap flex flex-col gap-1 py-4" aria-label="Mobile">
-              {nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-md px-3 py-3 text-sm text-zinc-300 hover:bg-white/5 hover:text-white"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {nav.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md px-3 py-3 text-sm text-emerald-300 hover:bg-white/5 hover:text-emerald-200"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="rounded-md px-3 py-3 text-sm text-zinc-300 hover:bg-white/5 hover:text-white"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </nav>
           </div>
         ) : null}

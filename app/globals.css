@@ -235,6 +235,14 @@ textarea.field {
   line-height: 1;
 }
 
+.nav-link.nav-wholesale {
+  color: #6fe3a1;
+}
+
+.nav-link.nav-wholesale:hover {
+  color: #a7f3c6;
+}
+
 .topbar {
   background: linear-gradient(90deg, rgba(107, 24, 255, 0.35), rgba(74, 117, 255, 0.24));
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -349,6 +357,7 @@ textarea.field {
 
 .home-hero-art {
   position: relative;
+  aspect-ratio: 1.25;
   min-height: 360px;
 }
 
@@ -407,28 +416,39 @@ textarea.field {
 }
 
 .hero-p1 {
-  left: 4%;
-  top: 4%;
-  width: 46%;
+  left: 2%;
+  top: 3%;
+  width: 45%;
   aspect-ratio: 1;
   transform: rotate(-5deg);
+  z-index: 1;
 }
 
 .hero-p2 {
   right: 2%;
-  top: 0;
-  width: 50%;
+  top: 2%;
+  width: 47%;
   aspect-ratio: 1;
   transform: rotate(4deg);
+  z-index: 1;
 }
 
 .hero-p3 {
-  left: 28%;
-  bottom: 0;
+  left: 3%;
+  bottom: 4%;
   width: 44%;
   aspect-ratio: 1;
-  transform: rotate(-1deg);
+  transform: rotate(3deg);
   z-index: 2;
+}
+
+.hero-p4 {
+  right: 4%;
+  bottom: 2%;
+  width: 45%;
+  aspect-ratio: 1;
+  transform: rotate(-4deg);
+  z-index: 3;
 }
 
 /* Trust strip */
