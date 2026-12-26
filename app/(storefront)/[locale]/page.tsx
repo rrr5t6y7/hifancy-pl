@@ -53,6 +53,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     name: "24vape",
     legalName: COMPANY_NAME,
     url: siteOrigin(),
+    logo: `${siteOrigin()}/logo-512.png`,
     email: COMPANY_EMAIL,
     contactPoint: {
       "@type": "ContactPoint",
