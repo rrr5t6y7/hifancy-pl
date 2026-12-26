@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { insertOrder } from "@/lib/db";
+import { sendOrderConfirmationEmail } from "@/lib/email";
 import { validateAndPriceOrder } from "@/lib/orders";
 
 const noStore = { "Cache-Control": "no-store, no-cache, must-revalidate" };
@@ -22,6 +23,11 @@ export async function POST(request: Request) {
     const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
     const userAgent = request.headers.get("user-agent")?.slice(0, 500) || null;
     const order = await insertOrder(result.order, { ip, userAgent });
+    try {
+      await sendOrderConfirmationEmail(order, result.order.items);
+    } catch (mailError) {
+      console.error("Failed to send order confirmation email", mailError);
+    }
     return NextResponse.json(
       { orderId: order.id, totalMinor: order.total_minor },
       { status: 201, headers: noStore },

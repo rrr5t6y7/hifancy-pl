@@ -337,6 +337,61 @@ textarea.field {
   box-shadow: 0 0 10px #9f45ff;
 }
 
+.nav-products {
+  position: relative;
+}
+
+.products-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 60;
+  padding-top: 12px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.nav-products:hover .products-dropdown,
+.nav-products:focus-within .products-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.products-dropdown-panel {
+  width: 310px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #0c0d14;
+  padding: 8px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(118, 45, 255, 0.16);
+}
+
+.products-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 8px;
+  transition: background 0.15s ease;
+}
+
+.products-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.products-dropdown-thumb {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
 .cart-badge {
   position: absolute;
   right: -3px;

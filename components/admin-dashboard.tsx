@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, Download, ExternalLink, LogOut, RefreshCw, Search } from "lucide-react";
+import { ChevronDown, Download, LogOut, RefreshCw, Search } from "lucide-react";
+import { AdminOrderModal } from "@/components/admin-order-modal";
 import { ORDER_STATUSES, ORDER_STATUS_LABELS, parseOrderItems, type OrderRecord, type OrderStatus } from "@/lib/orders";
 import { formatPln } from "@/lib/site";
 
@@ -52,6 +52,9 @@ export function AdminDashboard({
   const [statusFilter, setStatusFilter] = useState<"all" | OrderStatus>("all");
   const [savingId, setSavingId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [activeOrderId, setActiveOrderId] = useState<string | null>(null);
+  const selectAllRef = useRef<HTMLInputElement>(null);
 
   const stats = useMemo(() => {
     const activeOrders = orders.filter((order) => order.status !== "cancelled");
@@ -84,6 +87,42 @@ export function AdminDashboard({
     });
   }, [orders, query, statusFilter]);
 
+  const filteredIds = useMemo(() => filtered.map((order) => order.id), [filtered]);
+  const allFilteredSelected = filteredIds.length > 0 && filteredIds.every((id) => selectedIds.has(id));
+  const someFilteredSelected = filteredIds.some((id) => selectedIds.has(id));
+  const selectedCount = selectedIds.size;
+
+  useEffect(() => {
+    if (selectAllRef.current) {
+      selectAllRef.current.indeterminate = someFilteredSelected && !allFilteredSelected;
+    }
+  }, [someFilteredSelected, allFilteredSelected]);
+
+  const activeOrder = activeOrderId ? orders.find((order) => order.id === activeOrderId) ?? null : null;
+  const closeModal = useCallback(() => setActiveOrderId(null), []);
+
+  function toggleOne(id: string) {
+    setSelectedIds((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleAllFiltered() {
+    setSelectedIds((previous) => {
+      const next = new Set(previous);
+      if (allFilteredSelected) filteredIds.forEach((id) => next.delete(id));
+      else filteredIds.forEach((id) => next.add(id));
+      return next;
+    });
+  }
+
+  function clearSelection() {
+    setSelectedIds(new Set());
+  }
+
   async function changeStatus(id: string, status: OrderStatus) {
     setSavingId(id);
     try {
@@ -112,6 +151,8 @@ export function AdminDashboard({
     window.setTimeout(() => setRefreshing(false), 700);
   }
 
+  const selectedIdsParam = encodeURIComponent(Array.from(selectedIds).join(","));
+
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
@@ -135,8 +176,26 @@ export function AdminDashboard({
             className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             <Download size={14} />
-            导出 CSV
+            导出 XLSX
           </a>
+          {selectedCount > 0 ? (
+            <a
+              href={`/api/admin/orders/export?ids=${selectedIdsParam}`}
+              className="inline-flex h-9 items-center gap-2 rounded-md border border-violet-300 bg-violet-50 px-3 text-xs font-medium text-violet-700 hover:bg-violet-100"
+            >
+              <Download size={14} />
+              仅导出勾选 XLSX ({selectedCount})
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 opacity-45"
+            >
+              <Download size={14} />
+              仅导出勾选 XLSX
+            </button>
+          )}
           <button
             type="button"
             onClick={logout}
@@ -177,25 +236,50 @@ export function AdminDashboard({
               className="h-10 w-full rounded-md border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-800 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
             />
           </div>
-          <select
-            value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value as "all" | OrderStatus)}
-            className="h-10 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 outline-none focus:border-violet-500"
-          >
-            <option value="all">全部状态</option>
-            {ORDER_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {ORDER_STATUS_LABELS[status]}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value as "all" | OrderStatus)}
+              className="h-10 appearance-none rounded-md border border-slate-300 bg-white pl-3 pr-10 text-sm text-slate-700 outline-none focus:border-violet-500"
+            >
+              <option value="all">全部状态</option>
+              {ORDER_STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {ORDER_STATUS_LABELS[status]}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={15}
+              strokeWidth={2}
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
+            />
+          </div>
           <span className="text-xs text-slate-500">共 {filtered.length} 条</span>
+          {selectedCount > 0 ? (
+            <span className="inline-flex items-center gap-2 text-xs text-violet-700">
+              已选 {selectedCount} 项
+              <button type="button" onClick={clearSelection} className="underline hover:text-violet-900">
+                清空
+              </button>
+            </span>
+          ) : null}
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1020px] text-left text-xs">
+          <table className="w-full min-w-[1080px] text-left text-xs">
             <thead className="bg-slate-50 text-slate-500">
               <tr>
+                <th className="w-10 px-4 py-3 font-medium">
+                  <input
+                    ref={selectAllRef}
+                    type="checkbox"
+                    checked={allFilteredSelected}
+                    onChange={toggleAllFiltered}
+                    aria-label="全选当前列表"
+                    className="h-4 w-4 cursor-pointer accent-violet-600"
+                  />
+                </th>
                 <th className="px-4 py-3 font-medium">订单号</th>
                 <th className="px-4 py-3 font-medium">下单时间（波兰时间）</th>
                 <th className="px-4 py-3 font-medium">客户</th>
@@ -210,7 +294,7 @@ export function AdminDashboard({
             <tbody className="divide-y divide-slate-100">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-4 py-14 text-center text-sm text-slate-400">
+                  <td colSpan={10} className="px-4 py-14 text-center text-sm text-slate-400">
                     暂无订单
                   </td>
                 </tr>
@@ -218,7 +302,20 @@ export function AdminDashboard({
                 filtered.map((order) => {
                   const items = parseOrderItems(order);
                   return (
-                    <tr key={order.id} className="align-top hover:bg-slate-50/70">
+                    <tr
+                      key={order.id}
+                      onClick={() => setActiveOrderId(order.id)}
+                      className="cursor-pointer align-top hover:bg-slate-50/70"
+                    >
+                      <td className="px-4 py-3" onClick={(event) => event.stopPropagation()}>
+                        <input
+                          type="checkbox"
+                          checked={selectedIds.has(order.id)}
+                          onChange={() => toggleOne(order.id)}
+                          aria-label={`选择订单 ${order.id}`}
+                          className="h-4 w-4 cursor-pointer accent-violet-600"
+                        />
+                      </td>
                       <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">{order.id}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-slate-600">{formatDate(order.created_at)}</td>
                       <td className="px-4 py-3 text-slate-800">{order.customer_name}</td>
@@ -234,7 +331,7 @@ export function AdminDashboard({
                       <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">
                         {formatPln(order.total_minor)}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3" onClick={(event) => event.stopPropagation()}>
                         <div className={`relative inline-flex items-center rounded-full border ${statusStyles[order.status]}`}>
                           <select
                             value={order.status}
@@ -256,13 +353,16 @@ export function AdminDashboard({
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
-                        <Link
-                          href={`/admin/orders/${order.id}`}
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setActiveOrderId(order.id);
+                          }}
                           className="inline-flex items-center gap-1 font-medium text-violet-700 hover:text-violet-900"
                         >
                           查看详情
-                          <ExternalLink size={12} />
-                        </Link>
+                        </button>
                       </td>
                     </tr>
                   );
@@ -272,6 +372,10 @@ export function AdminDashboard({
           </table>
         </div>
       </section>
+
+      {activeOrder ? (
+        <AdminOrderModal order={activeOrder} items={parseOrderItems(activeOrder)} onClose={closeModal} />
+      ) : null}
     </div>
   );
 }

@@ -25,7 +25,8 @@
   ],
   "vars": {
     "SITE_URL": "https://24vapeonline.com",
-    "DEFAULT_LOCALE": "pl"
+    "DEFAULT_LOCALE": "pl",
+    "EMAIL_FROM": "24vape <zamowienia@24vapeonline.com>"
   },
   "observability": {
     "enabled": true

@@ -1,12 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Globe2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/cart-provider";
+import { getProducts } from "@/data/products";
 import { getCopy } from "@/lib/i18n";
-import { localePath, switchLocalePath, whatsappHref, type Locale } from "@/lib/site";
+import { formatPln, localePath, switchLocalePath, whatsappHref, type Locale } from "@/lib/site";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname() || localePath(locale, "/");
@@ -21,8 +23,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   const onProducts = pathname === localePath(locale, "/products") || pathname.startsWith(localePath(locale, "/products/"));
   const homePrefix = localePath(locale, "/");
-  const nav: { href: string; label: string; active: boolean; external?: boolean }[] = [
-    { href: localePath(locale, "/products"), label: t.nav.products, active: onProducts },
+  const products = getProducts();
+  const nav: { href: string; label: string; active: boolean; external?: boolean; productsMenu?: boolean }[] = [
+    { href: localePath(locale, "/products"), label: t.nav.products, active: onProducts, productsMenu: true },
     { href: `${homePrefix === "/" ? "" : homePrefix}#why`, label: t.nav.why, active: false },
     { href: `${homePrefix === "/" ? "" : homePrefix}#how`, label: t.nav.how, active: false },
     { href: `${homePrefix === "/" ? "" : homePrefix}#faq`, label: t.nav.faq, active: false },
@@ -59,8 +62,47 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
-            {nav.map((item) =>
-              item.external ? (
+            {nav.map((item) => {
+              if (item.productsMenu) {
+                return (
+                  <div key={item.href} className="nav-products">
+                    <Link
+                      href={item.href}
+                      className={`nav-link ${item.active ? "active" : ""}`}
+                      onClick={closeMenus}
+                    >
+                      {item.label}
+                    </Link>
+                    <div className="products-dropdown">
+                      <div className="products-dropdown-panel">
+                        {products.map((product) => (
+                          <Link
+                            key={product.slug}
+                            href={localePath(locale, `/products/${product.slug}`)}
+                            className="products-dropdown-item"
+                            onClick={closeMenus}
+                          >
+                            <Image
+                              src={product.images[0]}
+                              alt=""
+                              width={44}
+                              height={44}
+                              className="products-dropdown-thumb"
+                            />
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-xs font-medium text-white">{product.name}</span>
+                              <span className="mt-0.5 block text-[11px] text-zinc-400">
+                                {formatPln(product.priceMinor)}
+                              </span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              return item.external ? (
                 <a
                   key={item.href}
                   href={item.href}
@@ -75,8 +117,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <Link key={item.href} href={item.href} className={`nav-link ${item.active ? "active" : ""}`} onClick={closeMenus}>
                   {item.label}
                 </Link>
-              ),
-            )}
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-1.5">
