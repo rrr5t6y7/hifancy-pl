@@ -1,0 +1,40 @@
+{
+  "name": "hifancy-pl",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "wrangler dev",
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:deploy:prod": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "db:migrate:local": "wrangler d1 execute hifancy-pl-db --local --file=./db/schema.sql",
+    "db:migrate:remote": "wrangler d1 execute hifancy-pl-db --remote --file=./db/schema.sql"
+  },
+  "dependencies": {
+    "@fontsource/orbitron": "^5.3.0",
+    "@fontsource/sora": "^5.3.0",
+    "@opennextjs/cloudflare": "1.19.11",
+    "lucide-react": "^1.28.0",
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wrangler": "4.94.0"
+  }
+}
