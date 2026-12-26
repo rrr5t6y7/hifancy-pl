@@ -39,7 +39,7 @@ export function siteOrigin(): string {
   const raw =
     process.env.SITE_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://hifancy-pl.stagbar-staging.workers.dev";
+    "https://24vapeonline.com";
   return raw.replace(/\/+$/, "");
 }
 

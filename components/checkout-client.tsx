@@ -186,8 +186,8 @@ export function CheckoutClient({ locale }: { locale: Locale }) {
                 <input className="field mt-2" name="phone" required type="tel" autoComplete="shipping tel" placeholder="+48 600 000 000" />
               </label>
               <label className="block text-xs text-zinc-300 sm:col-span-2">
-                <span>{t.email}</span>
-                <input className="field mt-2" name="email" type="email" autoComplete="shipping email" />
+                <span>{t.email} <b className="text-red-400">*</b></span>
+                <input className="field mt-2" name="email" type="email" required autoComplete="shipping email" />
               </label>
               <label className="block text-xs text-zinc-300">
                 <span>{t.street} <b className="text-red-400">*</b></span>
@@ -205,6 +205,19 @@ export function CheckoutClient({ locale }: { locale: Locale }) {
                 <span>{t.city} <b className="text-red-400">*</b></span>
                 <input className="field mt-2" name="city" required autoComplete="shipping address-level2" />
               </label>
+              <label className="block text-xs text-zinc-300">
+                <span>{t.country}</span>
+                <select
+                  className="field mt-2 cursor-not-allowed opacity-75"
+                  defaultValue="PL"
+                  disabled
+                  aria-readonly="true"
+                  aria-label={t.country}
+                >
+                  <option value="PL">{t.countryValue}</option>
+                </select>
+                <input type="hidden" name="country" value="PL" />
+              </label>
               <label className="block text-xs text-zinc-300 sm:col-span-2">
                 <span>{t.notes}</span>
                 <textarea className="field mt-2" name="notes" placeholder={t.notesPlaceholder} rows={3} />
@@ -213,11 +226,11 @@ export function CheckoutClient({ locale }: { locale: Locale }) {
 
             <div className="mt-6 space-y-3 text-xs text-zinc-300">
               <label className="flex items-start gap-3">
-                <input className="mt-0.5 h-4 w-4 accent-violet-500" type="checkbox" name="consentAge" required />
+                <input className="mt-0.5 h-4 w-4 accent-violet-500" type="checkbox" name="consentAge" defaultChecked required />
                 <span>{t.consentAge}</span>
               </label>
               <label className="flex items-start gap-3">
-                <input className="mt-0.5 h-4 w-4 accent-violet-500" type="checkbox" name="consentTerms" required />
+                <input className="mt-0.5 h-4 w-4 accent-violet-500" type="checkbox" name="consentTerms" defaultChecked required />
                 <span>
                   {t.consentTermsPrefix}{" "}
                   <Link className="text-violet-300 underline underline-offset-2" href={localePath(locale, "/terms")} target="_blank">

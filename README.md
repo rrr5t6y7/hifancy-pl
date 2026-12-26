@@ -1,6 +1,6 @@
 # 24vape (24vapeonline.com)
 
-Live (Cloudflare Workers, account `altashades@gmail.com`): **https://hifancy-pl.stagbar-staging.workers.dev**
+Live (Cloudflare Workers, account `altashades@gmail.com`): **https://24vapeonline.com** (custom domain; `www.24vapeonline.com` also bound to the Worker)
 
 Retail store for the Polish market selling 4 products with **cash on delivery (COD) only** and a flat **25 PLN delivery fee** (Poland only):
 
@@ -68,9 +68,10 @@ npm run cf:build
 npx wrangler deploy
 ```
 
-4. Custom domain `24vapeonline.com`: add the domain to the Cloudflare account and
-   update `vars.SITE_URL` in `wrangler.jsonc` (and the fallback in `lib/site.ts`),
-   then rebuild + redeploy.
+4. Custom domain `24vapeonline.com` (+ `www.24vapeonline.com`) is configured in
+   `wrangler.jsonc` via `routes` with `custom_domain: true`. The domain is active on
+   Cloudflare (`rihana.ns.cloudflare.com`, `zahir.ns.cloudflare.com`) and `SITE_URL`
+   is `https://24vapeonline.com`. Redeploying updates the custom-domain routes.
 
 ## Enabling the "Buy Now" button on vapesooo
 

@@ -58,13 +58,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <div className="relative">
               <button
                 type="button"
-                className="icon-btn border-transparent bg-transparent"
+                className="icon-btn lang-btn border-transparent bg-transparent"
                 aria-label={t.nav.language}
                 aria-expanded={langOpen}
                 onClick={() => setLangOpen((value) => !value)}
               >
-                <Globe2 size={19} strokeWidth={1.7} />
-                <span className="ml-1 text-[10px] font-semibold uppercase">{locale}</span>
+                <Globe2 size={18} strokeWidth={1.7} />
+                <span className="text-[10px] font-semibold uppercase">{locale}</span>
               </button>
               {langOpen ? (
                 <div className="absolute right-0 top-11 z-50 min-w-40 rounded-lg border border-white/10 bg-[#0c0d14] p-2 shadow-2xl">

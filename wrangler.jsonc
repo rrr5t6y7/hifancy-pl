@@ -19,8 +19,12 @@
       "database_id": "e041d6a6-d8a8-4753-90b1-5a68d553801b"
     }
   ],
+  "routes": [
+    { "pattern": "24vapeonline.com", "custom_domain": true },
+    { "pattern": "www.24vapeonline.com", "custom_domain": true }
+  ],
   "vars": {
-    "SITE_URL": "https://hifancy-pl.stagbar-staging.workers.dev",
+    "SITE_URL": "https://24vapeonline.com",
     "DEFAULT_LOCALE": "pl"
   },
   "observability": {

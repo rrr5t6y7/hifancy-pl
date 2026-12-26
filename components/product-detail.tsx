@@ -23,11 +23,14 @@ export function ProductDetail({
   const t = getCopy(locale).product;
   const cart = useCart();
   const router = useRouter();
-  const [imageIndex, setImageIndex] = useState(0);
+  const [imageIndex, setImageIndex] = useState<number | null>(null);
   const [flavor, setFlavor] = useState<string>("");
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
+  const flavorImage = flavor ? product.flavorImages?.[flavor] : undefined;
+  const displayedImage = imageIndex !== null ? product.images[imageIndex] ?? product.images[0] : flavorImage ?? product.images[0];
+  const showingFlavorImage = imageIndex === null && Boolean(flavorImage);
   const canBuy = Boolean(flavor);
   const waMessage = flavor
     ? `Hello, I would like to ask about ${product.name} (${flavor}) in the 24vape store.`
@@ -60,12 +63,13 @@ export function ProductDetail({
         <div>
           <div className="gallery-main">
             <Image
-              src={product.images[imageIndex] ?? product.images[0]}
-              alt={`${product.name} — ${imageIndex + 1}`}
+              key={displayedImage}
+              src={displayedImage}
+              alt={showingFlavorImage ? `${product.name} — ${flavor}` : `${product.name} — ${(imageIndex ?? 0) + 1}`}
               fill
               priority
               sizes="(min-width: 1024px) 54vw, 100vw"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
           <div className="mt-3 flex flex-wrap gap-2.5">
@@ -106,6 +110,7 @@ export function ProductDetail({
                   type="button"
                   onClick={() => {
                     setFlavor(item);
+                    setImageIndex(null);
                     setAdded(false);
                   }}
                   className={`flavor-chip ${flavor === item ? "active" : ""}`}

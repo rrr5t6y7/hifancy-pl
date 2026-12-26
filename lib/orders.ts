@@ -181,7 +181,7 @@ export function validateAndPriceOrder(payload: unknown, fallbackLocale: Locale):
   if (fullName.length < 2) return { ok: false, error: t.name };
   const phoneDigits = phone.replace(/\D/g, "");
   if (phoneDigits.length < 9 || phoneDigits.length > 15) return { ok: false, error: t.phone };
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: t.email };
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: t.email };
   if (street.length < 3) return { ok: false, error: t.street };
   if (!/^\d{2}-\d{3}$/.test(postalCode)) return { ok: false, error: t.postalCode };
   if (city.length < 2) return { ok: false, error: t.city };
