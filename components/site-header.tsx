@@ -42,7 +42,15 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <div className="topbar">{t.topbar}</div>
+      <div className="topbar" aria-label={t.topbar}>
+        <div className="topbar-track" aria-hidden="true">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <span key={index} className="topbar-item">
+              {t.topbar}
+            </span>
+          ))}
+        </div>
+      </div>
       <header className="site-header">
         <div className="content-wrap flex h-[72px] items-center justify-between gap-6">
           <Link href={localePath(locale, "/")} className="display leading-none" onClick={closeMenus}>

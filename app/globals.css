@@ -244,9 +244,65 @@ textarea.field {
   font-weight: 600;
   letter-spacing: 0.06em;
   color: #e8defe;
-  text-align: center;
-  padding: 9px 16px;
+  text-align: left;
+  padding: 9px 0;
   text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.topbar-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: topbar-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.topbar-item {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.topbar-item::after {
+  content: "•";
+  margin: 0 26px;
+  color: rgba(232, 222, 254, 0.45);
+}
+
+.topbar:hover .topbar-track {
+  animation-play-state: paused;
+}
+
+@keyframes topbar-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar {
+    text-align: center;
+    padding: 9px 16px;
+  }
+
+  .topbar-track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .topbar-item:not(:first-child) {
+    display: none;
+  }
+
+  .topbar-item::after {
+    content: none;
+  }
 }
 
 .site-header {
