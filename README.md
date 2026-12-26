@@ -85,6 +85,14 @@ NEXT_PUBLIC_24VAPE_URL=https://24vapeonline.com
 Leave it unset to keep the button hidden. It links to `/products/<slug>` for Polish
 and `/en/products/<slug>` for other locales.
 
+## SEO / Google Search Console
+
+- Google Search Console Domain property `24vapeonline.com` is verified via Cloudflare
+  DNS TXT record (keep this record to stay verified):
+  `google-site-verification=WHA7UFSG6d9LbkFYokpvZHMSxGAw0TW1L5m5WSraHJ8`
+- Sitemap submitted: `https://24vapeonline.com/sitemap.xml` (18 discovered URLs)
+- Cloudflare "Always Use HTTPS" is enabled; HTTP requests redirect to HTTPS.
+
 ## Notes
 
 - Product catalog lives in `data/products.ts`.

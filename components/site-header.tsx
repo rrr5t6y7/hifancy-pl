@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Globe2, Menu, ShoppingBag, X } from "lucide-react";
+import { Globe2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/cart-provider";
 import { getCopy } from "@/lib/i18n";
 import { localePath, switchLocalePath, whatsappHref, type Locale } from "@/lib/site";
@@ -13,11 +13,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const router = useRouter();
   const t = getCopy(locale);
   const { count, hydrated } = useCart();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 
   const closeMenus = () => {
-    setMenuOpen(false);
     setLangOpen(false);
   };
 
@@ -105,7 +103,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               ) : null}
             </div>
 
-            <Link
+            <a
               href={localePath(locale, "/checkout")}
               onClick={closeMenus}
               className="icon-btn relative border-transparent bg-transparent"
@@ -113,49 +111,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             >
               <ShoppingBag size={20} strokeWidth={1.7} />
               {hydrated && count > 0 ? <span className="cart-badge">{count}</span> : null}
-            </Link>
-
-            <button
-              type="button"
-              className="icon-btn border-transparent bg-transparent lg:hidden"
-              aria-label={menuOpen ? t.nav.close : t.nav.menu}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((value) => !value)}
-            >
-              {menuOpen ? <X size={21} /> : <Menu size={21} />}
-            </button>
+            </a>
           </div>
         </div>
-
-        {menuOpen ? (
-          <div className="border-t border-white/8 bg-[#05060a] lg:hidden">
-            <nav className="content-wrap flex flex-col gap-1 py-4" aria-label="Mobile">
-              {nav.map((item) =>
-                item.external ? (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-md px-3 py-3 text-sm text-emerald-300 hover:bg-white/5 hover:text-emerald-200"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="rounded-md px-3 py-3 text-sm text-zinc-300 hover:bg-white/5 hover:text-white"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                ),
-              )}
-            </nav>
-          </div>
-        ) : null}
       </header>
     </>
   );

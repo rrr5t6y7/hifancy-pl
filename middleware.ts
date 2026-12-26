@@ -3,6 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Force HTTPS for storefront requests (Cloudflare may pass plain HTTP through).
+  const host = request.headers.get("host");
+  const proto = request.headers.get("x-forwarded-proto");
+  if (host && proto === "http") {
+    return NextResponse.redirect(`https://${host}${pathname}${request.nextUrl.search}`, 308);
+  }
+
   // English URLs live under /en and map directly to the [locale] route.
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     return NextResponse.next();
