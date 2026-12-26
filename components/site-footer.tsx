@@ -18,8 +18,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Image
                 src="/logo.png"
                 alt={t.brand.name}
-                width={798}
-                height={210}
+                width={587}
+                height={148}
                 className="brand-logo-img"
               />
             </Link>
