@@ -20,7 +20,7 @@ type CartContextValue = {
   clearCart: () => void;
 };
 
-const STORAGE_KEY = "hifancy-pl-cart-v1";
+const STORAGE_KEY = "24vape-cart-v1";
 const CartContext = createContext<CartContextValue | null>(null);
 
 function sameLine(a: CartItem, slug: string, flavor: string) {

@@ -1,6 +1,6 @@
 import { getProductBySlug } from "@/data/products";
 import { getCopy } from "@/lib/i18n";
-import type { Locale } from "@/lib/site";
+import { SHIPPING_FEE_MINOR, type Locale } from "@/lib/site";
 
 export const ORDER_STATUSES = ["new", "confirmed", "shipped", "delivered", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
@@ -99,7 +99,7 @@ export function generateOrderId(now = new Date()): string {
   const yy = String(now.getUTCFullYear()).slice(-2);
   const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
   const dd = String(now.getUTCDate()).padStart(2, "0");
-  return `HF-${yy}${mm}${dd}-${randomChars(4)}`;
+  return `24V-${yy}${mm}${dd}-${randomChars(4)}`;
 }
 
 function normalizePostalCode(value: string): string {
@@ -191,7 +191,7 @@ export function validateAndPriceOrder(payload: unknown, fallbackLocale: Locale):
 
   const items = [...merged.values()];
   const subtotalMinor = items.reduce((sum, item) => sum + item.lineTotalMinor, 0);
-  const shippingMinor = 0;
+  const shippingMinor = SHIPPING_FEE_MINOR;
 
   return {
     ok: true,

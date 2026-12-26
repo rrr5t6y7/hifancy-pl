@@ -60,13 +60,17 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <MessageCircle size={15} />
               {t.footer.whatsappLabel} {WHATSAPP_DISPLAY}
             </a>
+            <a className="footer-link" href={`mailto:${t.footer.email}`}>
+              {t.footer.email}
+            </a>
             <p className="mt-3 text-xs leading-6 text-zinc-500">{t.footer.contactNote}</p>
+            <p className="mt-2 text-xs leading-6 text-zinc-500">{t.footer.companyName}</p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} HIFANCY Polska. {t.footer.rights}</p>
+            <p>© {new Date().getFullYear()} {t.footer.companyName}. {t.footer.rights}</p>
             <p className="text-zinc-500">18+</p>
           </div>
           <p className="mt-3 max-w-3xl leading-5 text-zinc-500">{t.footer.warning}</p>

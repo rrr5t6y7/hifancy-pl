@@ -5,7 +5,7 @@ import { ShieldAlert } from "lucide-react";
 import type { Locale } from "@/lib/site";
 import { getCopy } from "@/lib/i18n";
 
-const STORAGE_KEY = "hifancy-pl-age-ok";
+const STORAGE_KEY = "24vape-age-ok";
 
 export function AgeGate({ locale }: { locale: Locale }) {
   const t = getCopy(locale).ageGate;

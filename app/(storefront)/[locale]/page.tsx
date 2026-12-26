@@ -7,7 +7,16 @@ import { getProducts } from "@/data/products";
 import { ProductCard } from "@/components/product-card";
 import { getCopy } from "@/lib/i18n";
 import { buildLocalizedMetadata } from "@/lib/seo";
-import { formatPln, isLocale, localePath, whatsappHref, type Locale } from "@/lib/site";
+import {
+  COMPANY_EMAIL,
+  COMPANY_NAME,
+  formatPln,
+  isLocale,
+  localePath,
+  siteOrigin,
+  whatsappHref,
+  type Locale,
+} from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -37,8 +46,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     bySlug["merry-mi-blade-30000"],
   ].filter(Boolean);
 
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "24vape",
+    legalName: COMPANY_NAME,
+    url: siteOrigin(),
+    email: COMPANY_EMAIL,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+86-137-2871-6463",
+      contactType: "customer service",
+      availableLanguage: ["pl", "en"],
+    },
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <section className="content-wrap home-hero">
         <div className="home-hero-copy">
           <p className="eyebrow text-violet-300">{t.hero.eyebrow}</p>
@@ -126,7 +154,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
             {[
-              ["0 zł", active === "pl" ? "przedpłaty" : "upfront"],
+              ["25 zł", active === "pl" ? "dostawa" : "delivery"],
               ["24–48 h", active === "pl" ? "wysyłka" : "dispatch"],
               ["18+", active === "pl" ? "tylko dorośli" : "adults only"],
             ].map(([value, label]) => (

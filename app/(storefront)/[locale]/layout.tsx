@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { getCopy } from "@/lib/i18n";
 import { buildLocalizedMetadata } from "@/lib/seo";
-import { isLocale, locales, siteOrigin, type Locale } from "@/lib/site";
+import { isLocale, locales, SITE_NAME, siteOrigin, type Locale } from "@/lib/site";
 import "../../globals.css";
 
 export function generateStaticParams() {
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = getCopy(active);
   return {
     metadataBase: new URL(siteOrigin()),
+    applicationName: SITE_NAME,
     ...buildLocalizedMetadata({
       locale: active,
       title: t.meta.homeTitle,

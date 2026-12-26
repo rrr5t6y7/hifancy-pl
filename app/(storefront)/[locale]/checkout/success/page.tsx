@@ -65,7 +65,7 @@ export default async function SuccessPage({
   const items = parseOrderItems(order);
 
   return (
-    <div className="content-wrap py-10">
+    <div className="content-wrap py-10 pb-24">
       <div className="mx-auto max-w-2xl">
         <div className="panel p-7 sm:p-9">
           <div className="flex items-start gap-4">
@@ -112,7 +112,17 @@ export default async function SuccessPage({
                 </div>
               ))}
             </div>
-            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
+            <div className="mt-4 space-y-1.5 border-t border-white/10 pt-4 text-xs text-zinc-400">
+              <div className="flex justify-between gap-4">
+                <span>{t.checkout.subtotal}</span>
+                <span>{formatPln(order.subtotal_minor)}</span>
+              </div>
+              <div className="flex justify-between gap-4">
+                <span>{t.checkout.shipping}</span>
+                <span>{formatPln(order.shipping_minor)}</span>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
               <span className="text-sm font-semibold text-white">{t.success.total}</span>
               <strong className="text-2xl text-violet-300">{formatPln(order.total_minor)}</strong>
             </div>
@@ -126,8 +136,8 @@ export default async function SuccessPage({
               className="btn-secondary border-green-500/50 text-green-300 hover:border-green-400 hover:text-green-200"
               href={whatsappHref(
                 active === "pl"
-                  ? `Dzień dobry, mam pytanie do zamówienia ${order.id} w HIFANCY Polska.`
-                  : `Hello, I have a question about order ${order.id} in HIFANCY Poland.`,
+                  ? `Dzień dobry, mam pytanie do zamówienia ${order.id} w sklepie 24vape.`
+                  : `Hello, I have a question about order ${order.id} in the 24vape store.`,
               )}
               target="_blank"
               rel="noopener noreferrer"

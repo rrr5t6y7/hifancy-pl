@@ -35,7 +35,7 @@ export function AdminLogin() {
     <div className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-7 shadow-sm">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">HIFANCY Polska</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">24vape · Polska</p>
           <h1 className="mt-2 text-xl font-semibold text-slate-900">订单管理后台</h1>
           <p className="mt-1 text-xs text-slate-500">输入管理员密码登录</p>
         </div>

@@ -8,7 +8,7 @@ import { Banknote, LoaderCircle, MessageCircle, Minus, Plus, ShieldCheck, Trash2
 import { getProductBySlug } from "@/data/products";
 import { useCart } from "@/components/cart-provider";
 import { getCopy } from "@/lib/i18n";
-import { formatPln, localePath, whatsappHref, type Locale } from "@/lib/site";
+import { formatPln, localePath, SHIPPING_FEE_MINOR, whatsappHref, type Locale } from "@/lib/site";
 
 type OrderResponse = { orderId?: string; error?: string };
 
@@ -54,9 +54,9 @@ export function CheckoutClient({ locale }: { locale: Locale }) {
     .map((item) => ({ item, product: getProductBySlug(item.slug) }))
     .filter((entry): entry is { item: typeof entry.item; product: NonNullable<typeof entry.product> } => Boolean(entry.product));
 
-  const shippingMinor = 0;
+  const shippingMinor = SHIPPING_FEE_MINOR;
   const totalMinor = cart.subtotalMinor + shippingMinor;
-  const waMessage = `Hello, I have a question about my order in HIFANCY Poland: ${lines
+  const waMessage = `Hello, I have a question about my order in the 24vape store: ${lines
     .map(({ item, product }) => `${product.name} (${item.flavor}) x${item.quantity}`)
     .join(", ")}`;
 
@@ -243,7 +243,7 @@ export function CheckoutClient({ locale }: { locale: Locale }) {
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-zinc-400">{t.shipping}</dt>
-              <dd className="text-lime-300">{t.free}</dd>
+              <dd>{formatPln(shippingMinor)}</dd>
             </div>
             <div className="mt-4 flex items-end justify-between gap-4 border-t border-white/10 pt-4">
               <dt className="text-base font-semibold text-white">{t.total}</dt>

@@ -28,10 +28,20 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <div className="panel mx-auto max-w-2xl p-8 sm:p-10">
         <h1 className="display text-3xl font-semibold uppercase">{t.contact.title}</h1>
         <p className="mt-4 text-sm leading-7 text-zinc-400">{t.contact.body}</p>
-        <div className="mt-6 rounded-lg border border-white/10 bg-white/[0.025] p-5">
-          <p className="text-xs uppercase tracking-wider text-zinc-500">{t.footer.whatsappLabel}</p>
-          <p className="mt-1 text-lg font-semibold text-white">{WHATSAPP_DISPLAY}</p>
-          <p className="mt-1 text-xs text-zinc-500">{t.contact.hours}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-white/10 bg-white/[0.025] p-5">
+            <p className="text-xs uppercase tracking-wider text-zinc-500">{t.footer.whatsappLabel}</p>
+            <p className="mt-1 text-lg font-semibold text-white">{WHATSAPP_DISPLAY}</p>
+            <p className="mt-1 text-xs text-zinc-500">{t.contact.hours}</p>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/[0.025] p-5">
+            <p className="text-xs uppercase tracking-wider text-zinc-500">{t.contact.emailLabel}</p>
+            <a href={`mailto:${t.footer.email}`} className="mt-1 block break-all text-sm font-semibold text-violet-300 hover:text-violet-200">
+              {t.footer.email}
+            </a>
+            <p className="mt-3 text-xs uppercase tracking-wider text-zinc-500">{t.contact.companyLabel}</p>
+            <p className="mt-1 text-xs leading-5 text-zinc-300">{t.footer.companyName}</p>
+          </div>
         </div>
         <a
           href={whatsappHref(t.whatsapp.defaultMessage)}

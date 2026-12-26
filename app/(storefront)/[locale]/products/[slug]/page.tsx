@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/product-detail";
-import { getProductBySlug, getProducts, products } from "@/data/products";
+import { getProductBySlug, getProducts } from "@/data/products";
 import { buildLocalizedMetadata } from "@/lib/seo";
-import { absoluteUrl, isLocale, locales, type Locale } from "@/lib/site";
+import { absoluteUrl, isLocale, type Locale } from "@/lib/site";
 
-export function generateStaticParams() {
-  return locales.flatMap((locale) => products.map((product) => ({ locale, slug: product.slug })));
-}
-
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

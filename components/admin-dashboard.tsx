@@ -116,9 +116,9 @@ export function AdminDashboard({
     <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">HIFANCY Polska</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">24VAPE · POLSKA</p>
           <h1 className="mt-1 text-2xl font-semibold text-slate-900">订单管理</h1>
-          <p className="mt-1 text-xs text-slate-500">COD 订单 · 币种 PLN · 只读商品目录，订单实时写入 D1</p>
+          <p className="mt-1 text-xs text-slate-500">COD 订单 · 仅配送波兰 · 运费 25 PLN · 币种 PLN · 订单实时写入 D1</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button

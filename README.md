@@ -1,8 +1,8 @@
-# HIFANCY Polska (hifancy-pl)
+# 24vape (24vapeonline.com)
 
 Live (Cloudflare Workers, account `altashades@gmail.com`): **https://hifancy-pl.stagbar-staging.workers.dev**
 
-Retail store for the Polish market selling 4 products with **cash on delivery (COD)**:
+Retail store for the Polish market selling 4 products with **cash on delivery (COD) only** and a flat **25 PLN delivery fee** (Poland only):
 
 | Product | Price |
 | --- | --- |
@@ -11,11 +11,14 @@ Retail store for the Polish market selling 4 products with **cash on delivery (C
 | HIFANCY SPACE 50000 | 90,00 zł |
 | HIFANCY SUPER 70000 | 109,00 zł |
 
+- Site brand: **24vape** (future-proof for other brands)
 - Languages: Polish (default, `/`) and English (`/en`)
 - Stack: Next.js 16 + Tailwind CSS 4 + OpenNext Cloudflare + Wrangler + Cloudflare D1
-- Style: adapted from `vapesooo/eonys-site`
-- WhatsApp: +86 137 2871 6463 (same as vapesooo)
-- Orders: COD only, stored in D1, managed at `/admin` (Chinese admin UI)
+- Shipping: Poland only, 25 PLN flat fee added at checkout
+- Payment: cash on delivery (COD) only
+- Company: Shenzhen Qingfang Technology Co., Ltd. (same as vapesooo), email vapesooo.partner@gmail.com
+- WhatsApp: +86 137 2871 6463
+- Orders: stored in D1, managed at `/admin` (Chinese admin UI)
 
 ## Local development
 
@@ -65,8 +68,9 @@ npm run cf:build
 npx wrangler deploy
 ```
 
-4. If you bind a custom domain later, update `vars.SITE_URL` in `wrangler.jsonc`
-   (and the fallback in `lib/site.ts`) and rebuild + redeploy.
+4. Custom domain `24vapeonline.com`: add the domain to the Cloudflare account and
+   update `vars.SITE_URL` in `wrangler.jsonc` (and the fallback in `lib/site.ts`),
+   then rebuild + redeploy.
 
 ## Enabling the "Buy Now" button on vapesooo
 
@@ -74,7 +78,7 @@ In `vapesooo/vapesooo-next-web`, the three HIFANCY product pages render a Buy No
 button next to the inquiry button only when this build-time env var is set:
 
 ```bash
-NEXT_PUBLIC_HIFANCY_PL_URL=https://your-hifancy-pl-domain
+NEXT_PUBLIC_24VAPE_URL=https://24vapeonline.com
 ```
 
 Leave it unset to keep the button hidden. It links to `/products/<slug>` for Polish
@@ -82,9 +86,8 @@ and `/en/products/<slug>` for other locales.
 
 ## Notes
 
-- Shipping is currently free (included in product price), shipping = 0 PLN in orders.
 - Product catalog lives in `data/products.ts`.
-- Legal pages (`terms`, `privacy`) contain placeholder seller details to be completed
-  before going live.
+- Shipping fee constant: `SHIPPING_FEE_MINOR` in `lib/site.ts` (currently 2500 = 25,00 zł).
+- Legal pages include the company details copied from vapesooo.
 - Admin cookie is HMAC-signed (7 days) using `ADMIN_SESSION_SECRET` (falls back to
   `ADMIN_PASSWORD`).

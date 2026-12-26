@@ -30,8 +30,8 @@ export function ProductDetail({
 
   const canBuy = Boolean(flavor);
   const waMessage = flavor
-    ? `Hello, I would like to ask about ${product.name} (${flavor}) on HIFANCY Poland.`
-    : `Hello, I would like to ask about ${product.name} on HIFANCY Poland.`;
+    ? `Hello, I would like to ask about ${product.name} (${flavor}) in the 24vape store.`
+    : `Hello, I would like to ask about ${product.name} in the 24vape store.`;
 
   const handleBuyNow = () => {
     if (!canBuy) return;
@@ -67,7 +67,6 @@ export function ProductDetail({
               sizes="(min-width: 1024px) 54vw, 100vw"
               className="object-cover"
             />
-            {product.badge ? <span className="badge absolute left-4 top-4 z-10">{product.badge[locale]}</span> : null}
           </div>
           <div className="mt-3 flex flex-wrap gap-2.5">
             {product.images.map((src, index) => (

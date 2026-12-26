@@ -18,9 +18,6 @@ export function ProductCard({ product, locale }: { product: Product; locale: Loc
             sizes="(min-width: 1040px) 25vw, (min-width: 600px) 50vw, 100vw"
             className="object-cover"
           />
-          {product.badge ? (
-            <span className="badge absolute left-3 top-3 z-10">{product.badge[locale]}</span>
-          ) : null}
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-5">

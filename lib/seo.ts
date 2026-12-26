@@ -32,7 +32,7 @@ export function buildLocalizedMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: "HIFANCY Polska",
+      siteName: "24vape Polska",
       locale: locale === "pl" ? "pl_PL" : "en_US",
       url: canonical,
       title,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../../globals.css";
 
 export const metadata: Metadata = {
-  title: "订单管理 | HIFANCY Polska",
+  title: "订单管理 | 24vape",
   robots: { index: false, follow: false },
 };
 

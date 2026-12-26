@@ -14,7 +14,6 @@ export type Product = {
   /** Price in PLN grosze (1 PLN = 100). */
   priceMinor: number;
   images: string[];
-  badge?: LocalizedText;
   tagline: LocalizedText;
   summary: LocalizedText;
   description: LocalizedList;
@@ -36,7 +35,6 @@ export const products: Product[] = [
       "/images/products/merry-mi-blade-30000-3.webp",
       "/images/products/merry-mi-blade-30000-4.webp",
     ],
-    badge: { pl: "Najlepsza cena", en: "Best value" },
     tagline: {
       pl: "30 000 zaciągnięć • regulacja mocy • Dual Mesh",
       en: "30,000 puffs • adjustable power • Dual Mesh",
@@ -121,7 +119,6 @@ export const products: Product[] = [
       "/images/products/hifancy-dream-45000-3.webp",
       "/images/products/hifancy-dream-45000-4.webp",
     ],
-    badge: { pl: "Bestseller", en: "Bestseller" },
     tagline: {
       pl: "45 000 zaciągnięć • Dual Mesh • regulowany airflow",
       en: "45,000 puffs • Dual Mesh • adjustable airflow",
@@ -190,7 +187,6 @@ export const products: Product[] = [
       "/images/products/hifancy-space-50000-3.webp",
       "/images/products/hifancy-space-50000-4.webp",
     ],
-    badge: { pl: "Duża pojemność", en: "High capacity" },
     tagline: {
       pl: "50 000 zaciągnięć • Mesh Coil 1.0Ω • bateria 650 mAh",
       en: "50,000 puffs • 1.0Ω Mesh Coil • 650 mAh battery",
@@ -259,7 +255,6 @@ export const products: Product[] = [
       "/images/products/hifancy-super-70000-3.webp",
       "/images/products/hifancy-super-70000-4.webp",
     ],
-    badge: { pl: "Największa wydajność", en: "Maximum capacity" },
     tagline: {
       pl: "70 000 zaciągnięć • inteligentny wyświetlacz • regulowany airflow",
       en: "70,000 puffs • smart display • adjustable airflow",
