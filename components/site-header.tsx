@@ -8,7 +8,7 @@ import { Globe2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/cart-provider";
 import { getProducts } from "@/data/products";
 import { getCopy } from "@/lib/i18n";
-import { formatPln, localePath, switchLocalePath, whatsappHref, type Locale } from "@/lib/site";
+import { formatPln, localePath, switchLocalePath, type Locale } from "@/lib/site";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname() || localePath(locale, "/");
@@ -30,10 +30,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     { href: `${homePrefix === "/" ? "" : homePrefix}#how`, label: t.nav.how, active: false },
     { href: `${homePrefix === "/" ? "" : homePrefix}#faq`, label: t.nav.faq, active: false },
     {
-      href: whatsappHref(t.whatsapp.wholesaleMessage),
+      href: localePath(locale, "/wholesale"),
       label: t.nav.wholesale,
-      active: false,
-      external: true,
+      active: pathname.startsWith(localePath(locale, "/wholesale")),
     },
     { href: localePath(locale, "/contact"), label: t.nav.contact, active: pathname.startsWith(localePath(locale, "/contact")) },
   ];

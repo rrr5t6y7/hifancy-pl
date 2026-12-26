@@ -44,14 +44,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Link className="footer-link" href={anchor("#faq")}>
               {t.footer.faq}
             </Link>
-            <a
-              className="footer-link"
-              href={whatsappHref(t.whatsapp.wholesaleMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="footer-link" href={localePath(locale, "/wholesale")}>
               {t.footer.wholesale}
-            </a>
+            </Link>
             <Link className="footer-link" href={localePath(locale, "/contact")}>
               {t.footer.contact}
             </Link>

@@ -70,7 +70,7 @@ const pl = {
       { q: "Czy mogę zamówić przez WhatsApp?", a: "Tak. Kliknij przycisk WhatsApp i napisz, który model oraz smak Cię interesuje." },
       {
         q: "Czy oferujecie sprzedaż hurtową (B2B)?",
-        a: "Tak. W sprawie zamówień hurtowych, współpracy B2B lub private label napisz na WhatsApp +86 137 2871 6463 lub e-mailem na vapesooo.partner@gmail.com.",
+        a: "Tak. W sprawie zamówień hurtowych, współpracy B2B lub private label napisz na WhatsApp +86 137 2871 6463 lub e-mailem na vapesooo.partner@gmail.com. Szczegóły i katalog znajdziesz na stronie Hurt (B2B).",
       },
     ],
     ctaTitle: "Nie wiesz, który model wybrać?",
@@ -214,6 +214,116 @@ const pl = {
     emailLabel: "E-mail",
     companyLabel: "Sprzedawca",
   },
+  wholesalePage: {
+    metaTitle: "Współpraca hurtowa B2B — 24vape",
+    metaDescription:
+      "Sprzedaż hurtowa jednorazowych e-papierosów HIFANCY i Merry Mi. Współpraca B2B z 24vape: atrakcyjne warunki, private label, wsparcie w doborze asortymentu. Kontakt WhatsApp i e-mail.",
+    eyebrow: "Hurt / B2B",
+    title: "Współpraca hurtowa z 24vape",
+    lede:
+      "Budujemy długoterminowe partnerstwa z dystrybutorami, sklepami stacjonarnymi i sprzedawcami online w Polsce. Oferujemy oryginalne jednorazowe e-papierosy w konkurencyjnych cenach hurtowych, z indywidualnym podejściem do każdego zamówienia.",
+    heroPoints: [
+      "Oryginalne produkty HIFANCY i Merry Mi",
+      "Indywidualne ceny i progi wolumenowe",
+      "Private label / OEM / ODM na zapytanie",
+    ],
+    introTitle: "Partner handlowy, który rozumie polski rynek",
+    intro: [
+      "24vape to specjalistyczny sklep detaliczny działający na rynku polskim, wspierany przez Shenzhen Qingfang Technology Co., Ltd. — producenta i dystrybutora jednorazowych e-papierosów z wieloletnim doświadczeniem w obsłudze rynków międzynarodowych.",
+      "Nasza oferta hurtowa obejmuje starannie wyselekcjonowane modele, które łączą wysoką wydajność, dopracowane smaki i atrakcyjną cenę detaliczną. Współpracujemy z oficjalnymi dystrybutorami marek HIFANCY i Merry Mi, dzięki czemu każda partia towaru jest oryginalna i gotowa do sprzedaży detalicznej.",
+      "Zapewniamy elastyczne warunki handlowe, wsparcie w doborze asortymentu oraz szybką komunikację w języku polskim i angielskim. Niezależnie od tego, czy prowadzisz mały sklep stacjonarny, czy rozwijasz sieć sprzedaży online, pomożemy Ci dobrać optymalny pakiet produktów i wielkość zamówienia.",
+    ],
+    catalogTitle: "Modele dostępne w sprzedaży hurtowej",
+    catalogNote:
+      "Poniższe ceny detaliczne stanowią punkt odniesienia dla marży. Ceny hurtowe, rabaty wolumenowe i dostępność partii potwierdzamy indywidualnie w ofercie.",
+    catalogModel: "Model",
+    catalogPuffs: "Zaciągnięcia",
+    catalogFlavors: "Smaki",
+    catalogRrp: "Cena detaliczna",
+    audienceTitle: "Dla kogo przygotowaliśmy ofertę B2B?",
+    audience: [
+      "Sklepy stacjonarne i sieci handlowe sprzedające e-papierosy w Polsce",
+      "Sklepy internetowe i marketplace’y szukające stabilnego dostawcy",
+      "Dystrybutorzy i hurtownie budujące własny katalog produktów",
+      "Marki i partnerzy zainteresowani private label lub współpracą OEM/ODM",
+    ],
+    benefitsTitle: "Dlaczego warto wybrać 24vape jako dostawcę?",
+    benefits: [
+      {
+        title: "Oryginalne, sprawdzone produkty",
+        body: "Współpracujemy wyłącznie z oficjalnymi dystrybutorami HIFANCY i Merry Mi. Każda dostawa jest kontrolowana pod kątem jakości i kompletności.",
+      },
+      {
+        title: "Atrakcyjna marża",
+        body: "Nasze modele mają przemyślaną cenę detaliczną i wysoką wartość postrzeganą, co pozwala budować zdrową marżę w kanale detalicznym.",
+      },
+      {
+        title: "Elastyczne warunki",
+        body: "Wycena i wielkość minimalnego zamówienia są dopasowywane do skali Twojego biznesu, historii współpracy oraz planowanego asortymentu.",
+      },
+      {
+        title: "Wsparcie na każdym etapie",
+        body: "Pomagamy w doborze smaków, planowaniu dostaw oraz przygotowaniu materiałów produktowych do Twojego sklepu.",
+      },
+    ],
+    processTitle: "Jak wygląda rozpoczęcie współpracy?",
+    process: [
+      {
+        step: "01",
+        title: "Kontakt i rozmowa o potrzebach",
+        body: "Napisz do nas przez WhatsApp lub e-mail. Opisz swój kanał sprzedaży, planowany asortyment i wielkość zamówienia.",
+      },
+      {
+        step: "02",
+        title: "Indywidualna oferta",
+        body: "Przygotujemy cennik hurtowy, propozycję modeli i smaków oraz warunki minimalnego zamówienia dopasowane do Twojego biznesu.",
+      },
+      {
+        step: "03",
+        title: "Próbki lub pierwsze zamówienie",
+        body: "Po akceptacji oferty ustalamy termin realizacji, sposób płatności i logistykę. Na życzenie przygotujemy próbki wybranych modeli.",
+      },
+      {
+        step: "04",
+        title: "Stała współpraca",
+        body: "Dbamy o powtarzalność dostaw, aktualizujemy dostępność i wspieramy rozwój sprzedaży wraz z rosnącym zapotrzebowaniem.",
+      },
+    ],
+    termsTitle: "Warunki handlowe i logistyka",
+    terms: [
+      "Ceny hurtowe oraz wielkość minimalnego zamówienia (MOQ) ustalamy indywidualnie na podstawie wybranych modeli, liczby smaków i planowanego wolumenu.",
+      "Oferujemy możliwość współpracy przy private label oraz projektach OEM/ODM — szczegóły dotyczące minimalnych ilości, opakowań i terminów realizacji podajemy po zapoznaniu się z wymaganiami projektu.",
+      "Sposób i koszt dostawy oraz termin realizacji potwierdzamy w ofercie. Dla zamówień detalicznych realizowanych przez sklep 24vape wysyłka odbywa się wyłącznie na terenie Polski z dostawą 25 zł i płatnością przy odbiorze (COD).",
+      "Faktury i dokumenty handlowe wystawiamy zgodnie z obowiązującymi przepisami. Wszystkie produkty zawierają nikotynę i są przeznaczone wyłącznie do sprzedaży osobom dorosłym (18+).",
+    ],
+    faqTitle: "Najczęstsze pytania B2B",
+    faq: [
+      {
+        q: "Czy jest minimalna wielkość zamówienia hurtowego?",
+        a: "Minimalny wolumen zależy od wybranych modeli i liczby smaków. Podamy konkretną wartość po otrzymaniu zapytania z planowanym asortymentem.",
+      },
+      {
+        q: "Czy oferujecie private label?",
+        a: "Tak, realizujemy projekty private label oraz OEM/ODM. Szczegóły dotyczące logo, opakowań i minimalnych ilości ustalamy indywidualnie.",
+      },
+      {
+        q: "Jakie są formy płatności dla klientów B2B?",
+        a: "Warunki płatności ustalamy indywidualnie w ofercie handlowej — możliwe są przedpłata lub inne rozwiązania dopasowane do długości współpracy.",
+      },
+      {
+        q: "Jak szybko odpowiadacie na zapytania B2B?",
+        a: "Zwykle odpowiadamy w ciągu 24 godzin w dni robocze. Najszybszy kontakt to WhatsApp.",
+      },
+    ],
+    contactTitle: "Porozmawiajmy o Twoim biznesie",
+    contactBody:
+      "Wyślij nam informacje o swoim kanale sprzedaży i planowanym zamówieniu. Przygotujemy indywidualną ofertę hurtową i zaproponujemy najlepszy zestaw produktów.",
+    whatsappCta: "Napisz na WhatsApp",
+    emailCta: "Wyślij e-mail",
+    emailSubject: "Zapytanie B2B — współpraca hurtowa 24vape",
+    contactNote: "Kontakt B2B: WhatsApp +86 137 2871 6463 · e-mail vapesooo.partner@gmail.com",
+    companyLine: "Sprzedaż hurtowa prowadzona przez Shenzhen Qingfang Technology Co., Ltd.",
+  },
   legal: {
     termsTitle: "Regulamin",
     privacyTitle: "Polityka prywatności",
@@ -308,7 +418,7 @@ const en: Copy = {
       { q: "Can I order via WhatsApp?", a: "Yes. Click the WhatsApp button and tell us which model and flavour you want." },
       {
         q: "Do you offer wholesale (B2B)?",
-        a: "Yes. For wholesale orders, B2B cooperation or private label, message us on WhatsApp at +86 137 2871 6463 or email vapesooo.partner@gmail.com.",
+        a: "Yes. For wholesale orders, B2B cooperation or private label, message us on WhatsApp at +86 137 2871 6463 or email vapesooo.partner@gmail.com. See our Wholesale page for details and the catalogue.",
       },
     ],
     ctaTitle: "Not sure which model to choose?",
@@ -451,6 +561,116 @@ const en: Copy = {
     hours: "Customer support: Mon–Sat",
     emailLabel: "Email",
     companyLabel: "Seller",
+  },
+  wholesalePage: {
+    metaTitle: "Wholesale & B2B Partnerships — 24vape",
+    metaDescription:
+      "Wholesale supply of HIFANCY and Merry Mi disposable vapes. Partner with 24vape for genuine products, competitive B2B pricing, private label support, WhatsApp and email contact.",
+    eyebrow: "Wholesale / B2B",
+    title: "Wholesale partnerships with 24vape",
+    lede:
+      "We build long-term partnerships with distributors, brick-and-mortar stores and online retailers in Poland. We supply genuine disposable vapes at competitive wholesale prices with a tailored approach to every order.",
+    heroPoints: [
+      "Genuine HIFANCY and Merry Mi products",
+      "Individual pricing and volume tiers",
+      "Private label / OEM / ODM on request",
+    ],
+    introTitle: "A trading partner that understands the Polish market",
+    intro: [
+      "24vape is a specialist retail store operating in Poland and backed by Shenzhen Qingfang Technology Co., Ltd., a manufacturer and distributor of disposable vapes with years of experience serving international markets.",
+      "Our wholesale range includes carefully selected models combining high puff capacity, refined flavours and attractive retail prices. We work with official HIFANCY and Merry Mi distributors, so every batch is genuine and ready for retail sale.",
+      "We offer flexible commercial terms, support in selecting the right assortment and fast communication in Polish and English. Whether you run a small physical store or are scaling an online business, we will help you choose the right product mix and order volume.",
+    ],
+    catalogTitle: "Models available for wholesale",
+    catalogNote:
+      "The retail prices below are a reference for margin planning. Wholesale pricing, volume discounts and batch availability are confirmed individually in your quote.",
+    catalogModel: "Model",
+    catalogPuffs: "Puffs",
+    catalogFlavors: "Flavours",
+    catalogRrp: "Recommended retail price",
+    audienceTitle: "Who is our B2B offer for?",
+    audience: [
+      "Brick-and-mortar vape stores and retail chains in Poland",
+      "Online stores and marketplaces looking for a reliable supplier",
+      "Distributors and wholesalers building their own product catalogue",
+      "Brands and partners interested in private label or OEM/ODM cooperation",
+    ],
+    benefitsTitle: "Why partner with 24vape?",
+    benefits: [
+      {
+        title: "Genuine, proven products",
+        body: "We work only with official HIFANCY and Merry Mi distributors. Every shipment is checked for quality and completeness.",
+      },
+      {
+        title: "Healthy retail margins",
+        body: "Our models are positioned with attractive retail prices and strong perceived value, helping you build healthy margins in your channel.",
+      },
+      {
+        title: "Flexible commercial terms",
+        body: "Pricing and minimum order volumes are tailored to your business scale, order history and planned product range.",
+      },
+      {
+        title: "Support at every stage",
+        body: "We help with flavour selection, delivery planning and product materials for your store.",
+      },
+    ],
+    processTitle: "How to start working with us",
+    process: [
+      {
+        step: "01",
+        title: "Get in touch and tell us your needs",
+        body: "Message us on WhatsApp or email. Tell us about your sales channel, planned assortment and order volume.",
+      },
+      {
+        step: "02",
+        title: "Tailored wholesale offer",
+        body: "We will prepare wholesale pricing, a proposed model and flavour mix, and minimum order terms suited to your business.",
+      },
+      {
+        step: "03",
+        title: "Samples or first order",
+        body: "Once you approve the offer, we confirm lead times, payment terms and logistics. Samples of selected models can be arranged on request.",
+      },
+      {
+        step: "04",
+        title: "Ongoing partnership",
+        body: "We focus on consistent supply, up-to-date availability and support as your sales and demand grow.",
+      },
+    ],
+    termsTitle: "Commercial terms & logistics",
+    terms: [
+      "Wholesale pricing and minimum order quantities (MOQ) are quoted individually based on your selected models, number of flavours and planned volume.",
+      "We support private label and OEM/ODM projects. Details on minimum quantities, packaging and lead times are provided after reviewing your project requirements.",
+      "Delivery method, cost and lead time are confirmed in your quote. Retail orders placed through the 24vape store ship within Poland only with a 25 PLN delivery fee and cash on delivery (COD).",
+      "Invoices and commercial documents are issued in line with applicable regulations. All products contain nicotine and are intended for sale to adults aged 18+ only.",
+    ],
+    faqTitle: "B2B frequently asked questions",
+    faq: [
+      {
+        q: "Is there a minimum wholesale order quantity?",
+        a: "The minimum volume depends on the selected models and number of flavours. We will confirm the exact amount after receiving your inquiry and planned product mix.",
+      },
+      {
+        q: "Do you offer private label?",
+        a: "Yes, we handle private label and OEM/ODM projects. Logo, packaging and minimum quantity details are agreed individually.",
+      },
+      {
+        q: "What payment terms are available for B2B customers?",
+        a: "Payment terms are agreed individually in your commercial quote. Depending on the partnership, prepayment or other arrangements may be available.",
+      },
+      {
+        q: "How quickly do you respond to B2B inquiries?",
+        a: "We usually reply within 24 hours on business days. WhatsApp is the fastest way to reach us.",
+      },
+    ],
+    contactTitle: "Let's talk about your business",
+    contactBody:
+      "Send us details about your sales channel and planned order. We will prepare a tailored wholesale offer and recommend the best product mix.",
+    whatsappCta: "Message us on WhatsApp",
+    emailCta: "Send an email",
+    emailSubject: "B2B inquiry — wholesale partnership with 24vape",
+    contactNote: "B2B contact: WhatsApp +86 137 2871 6463 · email vapesooo.partner@gmail.com",
+    companyLine: "Wholesale operations are managed by Shenzhen Qingfang Technology Co., Ltd.",
   },
   legal: {
     termsTitle: "Terms of Service",
