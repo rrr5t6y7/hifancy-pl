@@ -118,8 +118,8 @@ function buildOrderEmail(order: OrderRecord, items: OrderItem[], locale: "pl" | 
   <body style="margin:0;padding:24px;background:#f4f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#111827;">
     <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;">
       <div style="background:linear-gradient(120deg,#1c1236,#4c1d95 60%,#7c3aed);padding:28px 28px 22px;color:#ffffff;">
-        <p style="margin:0;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#c4b5fd;">24vape</p>
-        <h1 style="margin:10px 0 0;font-size:24px;line-height:1.25;">${labels.heading}</h1>
+        <img src="https://24vapeonline.com/logo.png" alt="24vape" width="180" style="display:block;width:180px;max-width:100%;height:auto;border:0;margin:0 0 16px;" />
+        <h1 style="margin:0;font-size:24px;line-height:1.25;">${labels.heading}</h1>
       </div>
       <div style="padding:24px 28px;">
         <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#374151;">${escapeHtml(intro)}</p>

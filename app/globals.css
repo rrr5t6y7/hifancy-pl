@@ -314,6 +314,22 @@ textarea.field {
   backdrop-filter: blur(16px);
 }
 
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.brand-logo-img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.brand-logo-footer .brand-logo-img {
+  height: 46px;
+}
+
 .nav-link {
   position: relative;
   color: #d5d6dc;

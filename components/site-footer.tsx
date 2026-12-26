@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { getCopy } from "@/lib/i18n";
@@ -13,9 +14,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="content-wrap">
         <div className="footer-grid">
           <div>
-            <Link href={home} className="display leading-none">
-              <span className="block text-[22px] font-bold tracking-[0.08em]">{t.brand.name}</span>
-              <span className="mt-1 block text-[9px] tracking-[0.34em] text-zinc-400">{t.brand.sub}</span>
+            <Link href={home} className="brand-logo brand-logo-footer" aria-label={t.brand.name}>
+              <Image
+                src="/logo.png"
+                alt={t.brand.name}
+                width={798}
+                height={210}
+                className="brand-logo-img"
+              />
             </Link>
             <p className="mt-4 max-w-xs text-xs leading-6 text-zinc-400">{t.footer.tagline}</p>
           </div>

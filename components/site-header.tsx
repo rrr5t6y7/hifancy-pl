@@ -56,9 +56,15 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       </div>
       <header className="site-header">
         <div className="content-wrap flex h-[72px] items-center justify-between gap-6">
-          <Link href={localePath(locale, "/")} className="display leading-none" onClick={closeMenus}>
-            <span className="block text-[21px] font-bold tracking-[0.08em]">{t.brand.name}</span>
-            <span className="mt-1 block text-center text-[9px] tracking-[0.34em] text-zinc-400">{t.brand.sub}</span>
+          <Link href={localePath(locale, "/")} className="brand-logo" onClick={closeMenus} aria-label={t.brand.name}>
+            <Image
+              src="/logo.png"
+              alt={t.brand.name}
+              width={798}
+              height={210}
+              priority
+              className="brand-logo-img"
+            />
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
