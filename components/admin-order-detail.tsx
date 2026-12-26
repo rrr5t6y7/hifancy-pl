@@ -184,7 +184,7 @@ export function AdminOrderDetail({ order, items }: { order: OrderRecord; items: 
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-sm font-semibold text-slate-900">更新订单状态</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              订单默认为「新订单」。确认后改为已确认，发货后改为已发货，签收后改为已完成。
+              订单默认为「新订单」，发货后改为已发货，取消订单改为已取消。
             </p>
             <select
               value={status}

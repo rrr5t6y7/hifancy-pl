@@ -2,22 +2,18 @@ import { getProductBySlug } from "@/data/products";
 import { getCopy } from "@/lib/i18n";
 import { SHIPPING_FEE_MINOR, type Locale } from "@/lib/site";
 
-export const ORDER_STATUSES = ["new", "confirmed", "shipped", "delivered", "cancelled"] as const;
+export const ORDER_STATUSES = ["new", "shipped", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   new: "新订单",
-  confirmed: "已确认",
   shipped: "已发货",
-  delivered: "已完成",
   cancelled: "已取消",
 };
 
 export const ORDER_STATUS_LABELS_PL: Record<OrderStatus, string> = {
   new: "Nowe",
-  confirmed: "Potwierdzone",
   shipped: "Wysłane",
-  delivered: "Dostarczone",
   cancelled: "Anulowane",
 };
 
