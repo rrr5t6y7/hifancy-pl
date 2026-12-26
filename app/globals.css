@@ -235,13 +235,7 @@ textarea.field {
   line-height: 1;
 }
 
-.nav-link.nav-wholesale {
-  color: #6fe3a1;
-}
 
-.nav-link.nav-wholesale:hover {
-  color: #a7f3c6;
-}
 
 .topbar {
   background: linear-gradient(90deg, rgba(107, 24, 255, 0.35), rgba(74, 117, 255, 0.24));

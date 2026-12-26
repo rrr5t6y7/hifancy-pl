@@ -39,7 +39,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               {t.footer.faq}
             </Link>
             <a
-              className="footer-link text-emerald-300"
+              className="footer-link"
               href={whatsappHref(t.whatsapp.wholesaleMessage)}
               target="_blank"
               rel="noopener noreferrer"

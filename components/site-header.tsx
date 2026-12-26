@@ -58,7 +58,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nav-link nav-wholesale"
+                  className="nav-link"
                   onClick={closeMenus}
                 >
                   {item.label}
