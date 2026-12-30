@@ -5,10 +5,10 @@ const pl = {
   meta: {
     homeTitle: "24vape Polska — jednorazowe e-papierosy z płatnością przy odbiorze",
     homeDescription:
-      "Oryginalne jednorazowe e-papierosy HIFANCY DREAM 45000, SPACE 50000, SUPER 70000 i Merry Mi Blade 30000. Wysyłka tylko do Polski (25 zł), płatność wyłącznie przy odbiorze (COD).",
+      "Jednorazowe e-papierosy HIFANCY DREAM 45000, SPACE 50000, SUPER 70000 i Merry Mi Blade 30000 z płatnością przy odbiorze. Wysyłka tylko do Polski (25 zł). Bez przedpłaty — płacisz kurierowi dopiero, gdy zaakceptujesz paczkę.",
     productsTitle: "Wszystkie produkty",
     productsDescription:
-      "Poznaj nasze modele jednorazowych e-papierosów HIFANCY i Merry Mi. Ceny w PLN, dostawa tylko do Polski (25 zł) i płatność wyłącznie przy odbiorze.",
+      "Poznaj nasze modele jednorazowych e-papierosów HIFANCY i Merry Mi. Ceny w PLN, dostawa tylko do Polski (25 zł) i płatność wyłącznie przy odbiorze — bez przedpłaty.",
     checkoutTitle: "Koszyk i zamówienie",
     contactTitle: "Kontakt",
     termsTitle: "Regulamin",
@@ -32,15 +32,15 @@ const pl = {
     title1: "DŁUŻEJ.",
     title2: "MOCNIEJ.",
     title3: "INTENSYWNIEJ.",
-    lede: "HIFANCY i Merry Mi w jednym miejscu. Oryginalne produkty, wysyłka tylko na terenie Polski (dostawa 25 zł) i płatność wyłącznie przy odbiorze.",
+    lede: "HIFANCY i Merry Mi w jednym miejscu. Bez przedpłaty i bez karty — sprawdzasz paczkę przy odbiorze i płacisz tylko wtedy, gdy Ci pasuje. Wysyłka na terenie całej Polski (25 zł).",
     cta: "Zobacz produkty",
     secondary: "Jak zamawiać?",
     from: "od",
   },
   trust: [
-    { title: "Płatność przy odbiorze", body: "Płatność wyłącznie przy odbiorze (COD) — kurierowi przy dostawie." },
+    { title: "Płatność przy odbiorze", body: "Bez przedpłaty. Płacisz kurierowi dopiero przy odbiorze paczki." },
     { title: "Dostawa tylko w Polsce", body: "Wysyłka w 24–48 h. Koszt dostawy: 25 zł." },
-    { title: "Oryginalne produkty", body: "Wyłącznie oryginalne urządzenia HIFANCY i Merry Mi." },
+    { title: "Zero ryzyka", body: "Sprawdź paczkę przy kurierze. Nie pasuje? Nie przyjmujesz i nic nie płacisz." },
     { title: "Tylko 18+", body: "Sprzedaż wyłącznie osobom dorosłym." },
   ],
   home: {
@@ -51,23 +51,23 @@ const pl = {
     whyEyebrow: "Dlaczego my",
     whyTitle: "Zamawiasz bez ryzyka",
     whyBody:
-      "Nie musisz nic płacić z góry. Wybierasz model i smak, podajesz adres, a płacisz kurierowi dopiero przy odbiorze paczki. Wysyłamy oryginalne produkty z magazynu w Polsce, wyłącznie na terenie Polski. Koszt dostawy to 25 zł.",
+      "Nie płacisz nic z góry — żadnej przedpłaty, żadnej karty. Wybierasz model i smak, podajesz adres, a kurier przywozi paczkę pod drzwi. Sprawdzasz ją na miejscu i decydujesz: przyjmujesz i płacisz (produkt + 25 zł dostawy) albo nie przyjmujesz i nie płacisz nic. Ryzyko jest po naszej stronie.",
     stepsEyebrow: "Prosto i szybko",
     stepsTitle: "Jak zamówić?",
     steps: [
-      { title: "Wybierz produkt i smak", body: "Dodaj wybrany model do koszyka i przejdź do zamówienia." },
-      { title: "Podaj adres i telefon", body: "Wypełnij krótki formularz. Nie potrzebujesz konta ani karty." },
-      { title: "Zapłać przy odbiorze", body: "Kurier dostarczy paczkę na terenie Polski, a Ty zapłacisz przy odbiorze." },
+      { title: "Wybierz model i smak", body: "Dodaj produkt do koszyka i przejdź do zamówienia. Bez konta i bez karty." },
+      { title: "Podaj adres i telefon", body: "Wypełnij krótki formularz — zajmie to mniej niż minutę." },
+      { title: "Sprawdź i zapłać przy odbiorze", body: "Kurier przywozi paczkę pod drzwi. Sprawdzasz ją i płacisz tylko wtedy, gdy wszystko się zgadza. Nie pasuje? Odmawiasz przyjęcia i płacisz 0 zł." },
     ],
     faqEyebrow: "Pomoc",
     faqTitle: "Najczęstsze pytania",
     faq: [
-      { q: "Jakie są metody płatności?", a: "Obsługujemy wyłącznie płatność przy odbiorze (COD). Płacisz kurierowi przy dostawie paczki." },
-      { q: "Gdzie dostarczacie zamówienia?", a: "Wysyłamy wyłącznie na terenie Polski." },
-      { q: "Ile kosztuje dostawa?", a: "Dostawa na terenie całej Polski kosztuje 25 zł i jest doliczana do wartości zamówienia." },
+      { q: "Czy muszę coś płacić z góry?", a: "Nie. Płacisz wyłącznie przy odbiorze (COD) — kurierowi, dopiero gdy przyjmiesz paczkę. Nie pobieramy żadnej przedpłaty i nie potrzebujesz karty." },
+      { q: "Co, jeśli produkt mi się nie spodoba?", a: "Sprawdź paczkę przy kurierze. Jeśli coś jest nie tak lub zmienisz zdanie, po prostu odmów przyjęcia przesyłki — nie płacisz wtedy nic: ani za produkt, ani za dostawę." },
+      { q: "Gdzie dostarczacie zamówienia?", a: "Wysyłamy wyłącznie na terenie Polski, kurierem pod wskazany adres." },
+      { q: "Ile kosztuje dostawa?", a: "Dostawa na terenie całej Polski kosztuje 25 zł. Doliczamy ją do kwoty płatnej przy odbiorze — płacisz ją tylko wtedy, gdy przyjmiesz paczkę." },
       { q: "Ile trwa dostawa?", a: "Zamówienia wysyłamy w ciągu 24–48 godzin roboczych. Dostawa na terenie Polski zajmuje zwykle 1–3 dni robocze." },
-      { q: "Czy produkty są oryginalne?", a: "Tak. Wszystkie produkty pochodzą od oficjalnych dystrybutorów marek HIFANCY i Merry Mi." },
-      { q: "Czy mogę zamówić przez WhatsApp?", a: "Tak. Kliknij przycisk WhatsApp i napisz, który model oraz smak Cię interesuje." },
+      { q: "Czy mogę zamówić przez WhatsApp?", a: "Tak. Kliknij przycisk WhatsApp i napisz, który model oraz smak Cię interesuje — pomożemy złożyć zamówienie." },
       {
         q: "Czy oferujecie sprzedaż hurtową (B2B)?",
         a: "Tak. W sprawie zamówień hurtowych, współpracy B2B lub private label napisz na WhatsApp +86 137 2871 6463 lub e-mailem na vapesooo.partner@gmail.com. Szczegóły i katalog znajdziesz na stronie Hurt (B2B).",
@@ -175,7 +175,7 @@ const pl = {
   },
   footer: {
     tagline:
-      "Oryginalne jednorazowe e-papierosy HIFANCY i Merry Mi. Wysyłka tylko na terenie Polski (25 zł), płatność wyłącznie przy odbiorze (COD).",
+      "Jednorazowe e-papierosy HIFANCY i Merry Mi z płatnością przy odbiorze. Wysyłka tylko po Polsce (25 zł), zero przedpłaty — płacisz dopiero przy odbiorze.",
     shopTitle: "Sklep",
     shopLinks: { all: "Wszystkie produkty", why: "Dlaczego my", how: "Jak zamawiać" },
     helpTitle: "Pomoc",
@@ -208,7 +208,7 @@ const pl = {
   },
   contact: {
     title: "Kontakt",
-    body: "Masz pytanie o produkt, smak lub zamówienie? Napisz do nas na WhatsApp lub e-mail — odpowiadamy najszybciej, jak to możliwe.",
+    body: "Masz pytanie o produkt, smak lub zamówienie? Napisz na WhatsApp lub e-mail — chętnie doradzimy. Zamawiasz bez ryzyka: płacisz dopiero przy odbiorze, a jeśli paczka Ci nie odpowiada, nie przyjmujesz jej i nic nie płacisz.",
     button: "Napisz na WhatsApp",
     hours: "Obsługa klienta: pon.–sob.",
     emailLabel: "E-mail",
@@ -221,16 +221,16 @@ const pl = {
     eyebrow: "Hurt / B2B",
     title: "Współpraca hurtowa z 24vape",
     lede:
-      "Budujemy długoterminowe partnerstwa z dystrybutorami, sklepami stacjonarnymi i sprzedawcami online w Polsce. Oferujemy oryginalne jednorazowe e-papierosy w konkurencyjnych cenach hurtowych, z indywidualnym podejściem do każdego zamówienia.",
+      "Budujemy długoterminowe partnerstwa z dystrybutorami, sklepami stacjonarnymi i sprzedawcami online w Polsce. Oferujemy jednorazowe e-papierosy w konkurencyjnych cenach hurtowych, z indywidualnym podejściem do każdego zamówienia.",
     heroPoints: [
-      "Oryginalne produkty HIFANCY i Merry Mi",
+      "HIFANCY i Merry Mi w ofercie hurtowej",
       "Indywidualne ceny i progi wolumenowe",
       "Private label / OEM / ODM na zapytanie",
     ],
     introTitle: "Partner handlowy, który rozumie polski rynek",
     intro: [
       "24vape to specjalistyczny sklep detaliczny działający na rynku polskim, wspierany przez Shenzhen Qingfang Technology Co., Ltd. — producenta i dystrybutora jednorazowych e-papierosów z wieloletnim doświadczeniem w obsłudze rynków międzynarodowych.",
-      "Nasza oferta hurtowa obejmuje starannie wyselekcjonowane modele, które łączą wysoką wydajność, dopracowane smaki i atrakcyjną cenę detaliczną. Współpracujemy z oficjalnymi dystrybutorami marek HIFANCY i Merry Mi, dzięki czemu każda partia towaru jest oryginalna i gotowa do sprzedaży detalicznej.",
+      "Nasza oferta hurtowa obejmuje starannie wyselekcjonowane modele, które łączą wysoką wydajność, dopracowane smaki i atrakcyjną cenę detaliczną — gotowe do sprzedaży w Twoim sklepie.",
       "Zapewniamy elastyczne warunki handlowe, wsparcie w doborze asortymentu oraz szybką komunikację w języku polskim i angielskim. Niezależnie od tego, czy prowadzisz mały sklep stacjonarny, czy rozwijasz sieć sprzedaży online, pomożemy Ci dobrać optymalny pakiet produktów i wielkość zamówienia.",
     ],
     catalogTitle: "Modele dostępne w sprzedaży hurtowej",
@@ -250,8 +250,8 @@ const pl = {
     benefitsTitle: "Dlaczego warto wybrać 24vape jako dostawcę?",
     benefits: [
       {
-        title: "Oryginalne, sprawdzone produkty",
-        body: "Współpracujemy wyłącznie z oficjalnymi dystrybutorami HIFANCY i Merry Mi. Każda dostawa jest kontrolowana pod kątem jakości i kompletności.",
+        title: "Asortyment gotowy do sprzedaży",
+        body: "Modele HIFANCY i Merry Mi, które znamy z własnego sklepu detalicznego — z jasną specyfikacją, listą smaków i ceną detaliczną, od której łatwo policzyć marżę.",
       },
       {
         title: "Atrakcyjna marża",
@@ -353,10 +353,10 @@ const en: Copy = {
   meta: {
     homeTitle: "24vape Poland — disposable vapes with cash on delivery",
     homeDescription:
-      "Genuine HIFANCY DREAM 45000, SPACE 50000, SUPER 70000 and Merry Mi Blade 30000 disposable vapes. Shipping to Poland only (25 PLN), cash on delivery (COD) only.",
+      "HIFANCY DREAM 45000, SPACE 50000, SUPER 70000 and Merry Mi Blade 30000 disposable vapes with cash on delivery. Shipping within Poland only (25 PLN). No prepayment — pay the courier only when you accept your parcel.",
     productsTitle: "All products",
     productsDescription:
-      "Explore our HIFANCY and Merry Mi disposable vapes. PLN prices, delivery to Poland only (25 PLN) and cash on delivery only.",
+      "Explore our HIFANCY and Merry Mi disposable vapes. PLN prices, delivery to Poland only (25 PLN) and cash on delivery only — no prepayment needed.",
     checkoutTitle: "Cart & order",
     contactTitle: "Contact",
     termsTitle: "Terms of Service",
@@ -380,15 +380,15 @@ const en: Copy = {
     title1: "LONGER.",
     title2: "STRONGER.",
     title3: "INTENSER.",
-    lede: "HIFANCY and Merry Mi in one place. Genuine products, shipping within Poland only (25 PLN delivery) and cash on delivery only.",
+    lede: "HIFANCY and Merry Mi in one place. No prepayment and no card needed — check the parcel at your door and pay only if you're happy. Shipping across Poland (25 PLN).",
     cta: "Shop products",
     secondary: "How to order",
     from: "from",
   },
   trust: [
-    { title: "Cash on delivery", body: "Cash on delivery (COD) only — pay the courier when your parcel arrives." },
+    { title: "Cash on delivery", body: "No prepayment. You pay the courier only when your parcel arrives — and only if you accept it." },
     { title: "Shipping within Poland only", body: "Dispatch within 24–48 h. Delivery cost: 25 PLN." },
-    { title: "Genuine products", body: "Only authentic HIFANCY and Merry Mi devices." },
+    { title: "Zero risk", body: "Check the parcel at the door. Not for you? Refuse it and pay nothing." },
     { title: "18+ only", body: "Sold to adults only." },
   ],
   home: {
@@ -399,23 +399,23 @@ const en: Copy = {
     whyEyebrow: "Why us",
     whyTitle: "Order with zero risk",
     whyBody:
-      "You do not pay anything upfront. Pick a model and flavour, enter your address, and pay the courier when your parcel arrives. We ship genuine products from our warehouse in Poland, within Poland only. Delivery costs 25 PLN.",
+      "You pay nothing upfront — no prepayment, no card. Pick a model and flavour, enter your address, and the courier brings the parcel to your door. Check it on the spot and decide: accept it and pay (product + 25 PLN delivery), or refuse it and pay nothing at all. The risk is on us.",
     stepsEyebrow: "Simple and fast",
     stepsTitle: "How to order",
     steps: [
-      { title: "Choose product & flavour", body: "Add your model to the cart and go to checkout." },
-      { title: "Enter address & phone", body: "Fill in a short form. No account or card needed." },
-      { title: "Pay on delivery", body: "The courier delivers your parcel in Poland and you pay on receipt." },
+      { title: "Choose model & flavour", body: "Add the product to your cart and go to checkout. No account and no card needed." },
+      { title: "Enter address & phone", body: "Fill in a short form — it takes less than a minute." },
+      { title: "Check it & pay on delivery", body: "The courier hands you the parcel at your door. Check it and pay only if everything is right. Not happy? Refuse the parcel and pay 0 PLN." },
     ],
     faqEyebrow: "Help",
     faqTitle: "Frequently asked questions",
     faq: [
-      { q: "What payment methods do you accept?", a: "We accept cash on delivery (COD) only. You pay the courier when your parcel arrives." },
-      { q: "Where do you deliver?", a: "We ship within Poland only." },
-      { q: "How much is delivery?", a: "Delivery across Poland costs 25 PLN and is added to your order total." },
+      { q: "Do I have to pay anything upfront?", a: "No. You pay cash on delivery (COD) only — to the courier, once you accept the parcel. No prepayment and no card needed." },
+      { q: "What if the product isn't what I expected?", a: "Check the parcel at the courier's door. If something isn't right or you change your mind, simply refuse the delivery — you pay nothing: neither for the product nor for delivery." },
+      { q: "Where do you deliver?", a: "We ship within Poland only, by courier to the address you provide." },
+      { q: "How much is delivery?", a: "Delivery across Poland costs 25 PLN. It is added to the amount you pay on delivery — so you only pay it if you accept the parcel." },
       { q: "How long does delivery take?", a: "Orders are dispatched within 24–48 working hours. Delivery across Poland usually takes 1–3 working days." },
-      { q: "Are the products genuine?", a: "Yes. All products come from official HIFANCY and Merry Mi distributors." },
-      { q: "Can I order via WhatsApp?", a: "Yes. Click the WhatsApp button and tell us which model and flavour you want." },
+      { q: "Can I order via WhatsApp?", a: "Yes. Click the WhatsApp button and tell us which model and flavour you want — we'll help you place the order." },
       {
         q: "Do you offer wholesale (B2B)?",
         a: "Yes. For wholesale orders, B2B cooperation or private label, message us on WhatsApp at +86 137 2871 6463 or email vapesooo.partner@gmail.com. See our Wholesale page for details and the catalogue.",
@@ -523,7 +523,7 @@ const en: Copy = {
   },
   footer: {
     tagline:
-      "Genuine HIFANCY and Merry Mi disposable vapes. Shipping within Poland only (25 PLN), cash on delivery (COD) only.",
+      "HIFANCY and Merry Mi disposable vapes with cash on delivery. Shipping within Poland only (25 PLN), no prepayment — pay only when your parcel arrives.",
     shopTitle: "Shop",
     shopLinks: { all: "All products", why: "Why us", how: "How to order" },
     helpTitle: "Help",
@@ -556,7 +556,7 @@ const en: Copy = {
   },
   contact: {
     title: "Contact",
-    body: "Questions about a product, flavour or order? Message us on WhatsApp or email — we reply as quickly as we can.",
+    body: "Questions about a product, flavour or order? Message us on WhatsApp or email — we're happy to help. And if you're unsure: there's nothing to pay upfront. You pay on delivery, and if the parcel isn't for you, simply refuse it and pay nothing.",
     button: "Message us on WhatsApp",
     hours: "Customer support: Mon–Sat",
     emailLabel: "Email",
@@ -565,20 +565,20 @@ const en: Copy = {
   wholesalePage: {
     metaTitle: "Wholesale & B2B Partnerships — 24vape",
     metaDescription:
-      "Wholesale supply of HIFANCY and Merry Mi disposable vapes. Partner with 24vape for genuine products, competitive B2B pricing, private label support, WhatsApp and email contact.",
+      "Wholesale supply of HIFANCY and Merry Mi disposable vapes. Partner with 24vape for competitive B2B pricing, private label support and WhatsApp or email contact.",
     eyebrow: "Wholesale / B2B",
     title: "Wholesale partnerships with 24vape",
     lede:
-      "We build long-term partnerships with distributors, brick-and-mortar stores and online retailers in Poland. We supply genuine disposable vapes at competitive wholesale prices with a tailored approach to every order.",
+      "We build long-term partnerships with distributors, brick-and-mortar stores and online retailers in Poland. We supply disposable vapes at competitive wholesale prices with a tailored approach to every order.",
     heroPoints: [
-      "Genuine HIFANCY and Merry Mi products",
+      "HIFANCY and Merry Mi in our wholesale range",
       "Individual pricing and volume tiers",
       "Private label / OEM / ODM on request",
     ],
     introTitle: "A trading partner that understands the Polish market",
     intro: [
       "24vape is a specialist retail store operating in Poland and backed by Shenzhen Qingfang Technology Co., Ltd., a manufacturer and distributor of disposable vapes with years of experience serving international markets.",
-      "Our wholesale range includes carefully selected models combining high puff capacity, refined flavours and attractive retail prices. We work with official HIFANCY and Merry Mi distributors, so every batch is genuine and ready for retail sale.",
+      "Our wholesale range includes carefully selected models combining high puff capacity, refined flavours and attractive retail prices — ready to sell in your store.",
       "We offer flexible commercial terms, support in selecting the right assortment and fast communication in Polish and English. Whether you run a small physical store or are scaling an online business, we will help you choose the right product mix and order volume.",
     ],
     catalogTitle: "Models available for wholesale",
@@ -598,8 +598,8 @@ const en: Copy = {
     benefitsTitle: "Why partner with 24vape?",
     benefits: [
       {
-        title: "Genuine, proven products",
-        body: "We work only with official HIFANCY and Merry Mi distributors. Every shipment is checked for quality and completeness.",
+        title: "A range ready to sell",
+        body: "HIFANCY and Merry Mi models we already sell in our own retail shop — with clear specs, flavour lists and retail prices you can build your margin on.",
       },
       {
         title: "Healthy retail margins",
