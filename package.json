@@ -10,10 +10,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "cf:build": "opennextjs-cloudflare build",
+    "cf:build": "node scripts/patch-opennext-win.mjs && opennextjs-cloudflare build",
     "cf:preview": "wrangler dev",
-    "cf:deploy": "opennextjs-cloudflare deploy",
-    "cf:deploy:prod": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:deploy": "node scripts/patch-opennext-win.mjs && opennextjs-cloudflare deploy",
+    "cf:deploy:prod": "node scripts/patch-opennext-win.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "db:migrate:local": "wrangler d1 execute hifancy-pl-db --local --file=./db/schema.sql",
     "db:migrate:remote": "wrangler d1 execute hifancy-pl-db --remote --file=./db/schema.sql"
   },
