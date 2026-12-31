@@ -3,8 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Force HTTPS for storefront requests (Cloudflare may pass plain HTTP through).
+  // Canonical host: 301 www.* to the apex domain so Google only indexes one host.
   const host = request.headers.get("host");
+  if (host && host.toLowerCase().startsWith("www.")) {
+    return NextResponse.redirect(`https://${host.slice(4)}${pathname}${request.nextUrl.search}`, 301);
+  }
+
+  // Force HTTPS for storefront requests (Cloudflare may pass plain HTTP through).
   const proto = request.headers.get("x-forwarded-proto");
   if (host && proto === "http") {
     return NextResponse.redirect(`https://${host}${pathname}${request.nextUrl.search}`, 308);
